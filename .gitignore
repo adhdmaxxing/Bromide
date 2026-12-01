@@ -15,3 +15,6 @@ __pycache__/
 tools/store/out/
 tools/store/build/
 .kotlin/
+
+# Signed bundles downloaded from CI for Play uploads
+release/
