@@ -55,10 +55,12 @@ its developer.
 | Permission | Why |
 |---|---|
 | Network, Wi-Fi state, Wi-Fi lock | Receive photos from your camera over Wi-Fi |
-| Photos and videos (read) | Develop the photos your camera maker's app saves |
-| Photo location | Keep the location of those photos |
 | Notifications | Show that Bromide is receiving or developing photos |
 | Foreground service, wake lock | Keep receiving and developing while the screen is off |
+
+Bromide has no permission to read your photo library. It reads only the photos you
+pick in Android's photo picker, and the folders you pick in Android's folder picker
+(your camera app's folder, a memory card).
 
 ## Children
 
