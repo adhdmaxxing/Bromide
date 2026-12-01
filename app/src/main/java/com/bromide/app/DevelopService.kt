@@ -176,7 +176,7 @@ class DevelopService : Service() {
         val ext = item.name.substringAfterLast('.', "jpg")
         val tmp = File(cacheDir, "batch_${System.nanoTime()}.$ext")
         try {
-            contentResolver.openInputStream(item.uri)?.use { input -> tmp.outputStream().use { input.copyTo(it, 1 shl 16) } }
+            openWhole(this, item.uri)?.use { input -> tmp.outputStream().use { input.copyTo(it, 1 shl 16) } }
                 ?: throw IllegalStateException(getString(R.string.error_read_photo))
             return developer.develop(
                 Developer.Job(

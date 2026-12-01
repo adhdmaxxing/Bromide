@@ -5,10 +5,12 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.net.Uri
+import android.util.Log
 import android.util.LruCache
 import com.bromide.engine.FilmEngine
 import com.bromide.engine.Stock
 import java.io.File
+import java.nio.ByteBuffer
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -59,7 +61,8 @@ object Previews {
             val s = longEdge / max(raw.width, raw.height).toFloat()
             if (s < 1f) Bitmap.createScaledBitmap(raw, (raw.width * s).roundToInt(), (raw.height * s).roundToInt(), true)
                 .also { if (it !== raw) raw.recycle() } else raw
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "can't read preview $which", e)
             return null
         }
         val px = IntArray(bmp.width * bmp.height)
@@ -104,27 +107,37 @@ object Previews {
         return Bitmap.createBitmap(src.px, src.w, src.h, Bitmap.Config.ARGB_8888).also { cache.put(key, it) }
     }
 
+    /** One phone photo decoded at a time: every film card asks for the same photo at once. */
+    private val photoLock = Any()
+
     private fun photoSource(context: Context, uri: Uri, longEdge: Int): Source? {
         val key = "$uri@$longEdge"
         photoSources.get(key)?.let { return it }
-        val bmp = try {
-            // ImageDecoder applies the EXIF rotation, and reads HEIF and DNG too
-            ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
-                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-                val w = info.size.width
-                val h = info.size.height
-                val s = longEdge / max(w, h).toFloat()
-                if (s < 1f) decoder.setTargetSize(max(1, (w * s).roundToInt()), max(1, (h * s).roundToInt()))
+        synchronized(photoLock) {
+            photoSources.get(key)?.let { return it }
+            val bmp = try {
+                val bytes = openWhole(context, uri)?.use { it.readBytes() } ?: return null
+                // ImageDecoder applies the EXIF rotation, and reads HEIF and DNG too
+                ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                    // A file cut short still shows (its missing end filled in) rather than nothing.
+                    decoder.setOnPartialImageListener { true }
+                    val w = info.size.width
+                    val h = info.size.height
+                    val s = longEdge / max(w, h).toFloat()
+                    if (s < 1f) decoder.setTargetSize(max(1, (w * s).roundToInt()), max(1, (h * s).roundToInt()))
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "can't read $uri", e)
+                return null
             }
-        } catch (_: Exception) {
-            return null
+            val px = IntArray(bmp.width * bmp.height)
+            bmp.getPixels(px, 0, bmp.width, 0, 0, bmp.width, bmp.height)
+            val src = Source(bmp.width, bmp.height, px)
+            bmp.recycle()
+            photoSources.put(key, src)
+            return src
         }
-        val px = IntArray(bmp.width * bmp.height)
-        bmp.getPixels(px, 0, bmp.width, 0, 0, bmp.width, bmp.height)
-        val src = Source(bmp.width, bmp.height, px)
-        bmp.recycle()
-        photoSources.put(key, src)
-        return src
     }
 
     private fun develop(context: Context, key: String, src: Source, stock: Stock, look: Look): Bitmap? {
@@ -139,8 +152,11 @@ object Previews {
         return try {
             FilmEngine.develop(px, src.w, src.h, stock, LutStore.get(context, stock), params, null)
             Bitmap.createBitmap(px, src.w, src.h, Bitmap.Config.ARGB_8888).also { cache.put(key, it) }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "can't render ${stock.id} (${src.w}x${src.h})", e)
             null
         }
     }
+
+    private const val TAG = "BromidePreview"
 }
