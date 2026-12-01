@@ -194,7 +194,6 @@
     <string name="delete">Supprimer</string>
     <string name="share_photo">Partager la photo</string>
     <!-- My cameras -->
-    <string name="cameras_intro">Bromide écoute tous vos appareils à la fois, et distingue leurs photos par marque et par modèle.</string>
     <string name="cameras_none">Aucun appareil pour l’instant.</string>
     <string name="camera_name">Nom de l’appareil</string>
     <string name="camera_film_for">Film pour %1$s</string>
@@ -236,12 +235,7 @@
     <!-- On the preview: hold to see the photo without film -->
     <string name="film_original">ORIGINAL</string>
     <string name="film_hold_compare">MAINTENIR POUR COMPARER</string>
-    <string name="film_zoom_hint">Pincez ou touchez deux fois pour zoomer sur le grain.</string>
-    <string name="film_about_bw">Les films noir et blanc reposent sur le modèle négatif et papier propre à Bromide.</string>
-    <string name="film_about_color">Couleurs et tons issus de la simulation par spektrafilm de la fiche technique de ce film, tirés comme le ferait un labo.</string>
     <string name="film_reset_all">Tout réinitialiser</string>
-    <string name="film_saved">Enregistrés avec ce film et appliqués aux prochaines photos que vous prendrez avec. Touchez une valeur pour la réinitialiser.</string>
-    <string name="film_saved_phone">Enregistrés avec ce film : vos appareils les appliquent aussi quand ils l’utilisent. Touchez une valeur pour la réinitialiser.</string>
     <string name="film_chosen_phone">Choisi pour les photos de votre téléphone</string>
     <string name="film_use_phone">Utiliser pour ces photos du téléphone</string>
     <string name="film_loaded">Chargé dans votre appareil</string>
@@ -252,18 +246,15 @@
     <string name="look_light">Lumière</string>
     <string name="look_exposure">Exposition</string>
     <string name="look_halation">Halation</string>
-    <string name="look_halation_hint">Le halo rouge autour des lumières. Plus marqué sur les films sans couche anti-halo, comme CineStill.</string>
     <string name="look_color_group">Couleur</string>
     <!-- A colored filter on the lens, for black & white films -->
     <string name="look_filter">Filtre</string>
-    <string name="look_filter_hint">Comme un filtre sur l’objectif : l’orange assombrit les ciels bleus, le bleu les éclaircit.</string>
     <!-- Saturation -->
     <string name="look_color">Couleur</string>
     <string name="look_warmth">Chaleur</string>
     <string name="look_tint">Teinte</string>
     <string name="look_lab">Labo</string>
     <string name="look_auto_print">Tirage auto</string>
-    <string name="look_lab_hint">Équilibre l’exposition comme le ferait la tireuse d’un labo photo. Désactivé : tirage exactement comme à la prise de vue.</string>
     <string name="look_orange">orange</string>
     <string name="look_blue">bleu</string>
     <string name="look_warm">chaud</string>
@@ -295,21 +286,15 @@
     <!-- Phone photos -->
     <string name="phone_title">Photos du téléphone</string>
     <string name="phone_choose_others">Choisir d’autres</string>
-    <string name="phone_intro">Les photos prises avec ce téléphone, développées comme sur pellicule. Choisissez-en dans votre galerie : Bromide enregistre des copies développées et laisse les originaux intacts.</string>
     <string name="phone_choose">Choisir des photos</string>
     <!-- %1$s is a folder, Pictures/Bromide/Phone -->
-    <string name="phone_where">Les copies développées vont dans %1$s, à part des photos de votre appareil.</string>
     <plurals name="phone_picked">
         <item quantity="one">%d photo choisie</item>
         <item quantity="many">%d photos choisies</item>
         <item quantity="other">%d photos choisies</item>
     </plurals>
-    <string name="phone_film_separate">Distinct de celui de votre appareil</string>
     <string name="adjust">Régler</string>
     <string name="home_adjust_film">Régler le film</string>
-    <string name="phone_size_full">Aussi grande que le téléphone l’a prise. Enregistrée dans %1$s.</string>
-    <string name="phone_size_half">Moitié de la largeur et de la hauteur : environ quatre fois plus rapide. Enregistrée dans %1$s.</string>
-    <string name="phone_size_share">Assez petite pour être partagée partout, et la plus rapide. Enregistrée dans %1$s.</string>
     <string name="phone_develop_one">Développer cette photo</string>
     <plurals name="develop_n">
         <item quantity="one">Développer %d photo</item>
@@ -318,10 +303,9 @@
     </plurals>
     <!-- "3 sur 12" -->
     <string name="progress_of">%1$d sur %2$d</string>
-    <string name="phone_background">Fonctionne en arrière-plan : vous pouvez quitter Bromide, la notification indique où ça en est.</string>
     <string name="phone_developed">Développées : %1$d</string>
     <!-- Develop from a memory card -->
-    <string name="card_intro">Branchez la carte de votre appareil sur le téléphone avec un lecteur de cartes USB-C. Bromide développe les originaux en pleine qualité, en RAW quand il existe, avec le même film que chaque photo a reçu sur le téléphone.</string>
+    <string name="card_intro">Branchez la carte avec un lecteur USB-C.</string>
     <string name="card_no_raw">Ce téléphone ne peut pas décoder les fichiers RAW : seuls les JPEG seront développés.</string>
     <string name="card_choose">Choisir le dossier DCIM de la carte</string>
     <string name="card_choose_other">Choisir un autre dossier</string>
@@ -334,7 +318,6 @@
     <string name="card_same_film">Même film que sur le téléphone</string>
     <string name="card_same_film_desc">%1$d d’entre elles ont été développées sur ce téléphone</string>
     <string name="card_one_film">Un film pour toutes</string>
-    <string name="card_one_film_desc">Développer chaque photo avec le même film</string>
     <string name="card_saved_to">Enregistrées dans %1$s.</string>
     <string name="card_nothing">Rien à développer</string>
     <plurals name="card_done">
@@ -344,27 +327,19 @@
     </plurals>
     <!-- Home -->
     <string name="home_all_films">Les %1$d films</string>
-    <string name="home_card_title">Développer depuis votre carte</string>
-    <string name="home_card_text">Branchez la carte de l’appareil sur ce téléphone avec un lecteur de cartes USB-C.</string>
     <string name="home_add_wifi_camera">Ajouter un appareil Wi-Fi</string>
     <string name="home_setup_button">Configurer mon appareil</string>
     <string name="hotspot_off">Point d’accès désactivé</string>
-    <string name="home_hotspot_text">Votre appareil se connecte via le point d’accès de votre téléphone. Activez-le et Bromide est prêt.</string>
-    <string name="home_hotspot_text_running">Votre appareil se connecte via le point d’accès de votre téléphone. Activez-le et Bromide le détecte aussitôt.</string>
     <string name="home_turn_on_hotspot">Activer le point d’accès</string>
     <string name="turn_on">Activer</string>
     <string name="home_ready">Prêt quand vous l’êtes</string>
-    <string name="home_tap_start">Touchez Démarrer, puis photographiez.</string>
     <string name="developing">Développement…</string>
     <string name="home_connected">Appareil connecté</string>
     <string name="home_waiting">En attente de photos</string>
     <string name="home_developed_session">Développées cette session : %1$d</string>
     <string name="home_in_queue">%1$d en attente</string>
-    <string name="home_take_picture">Prenez une photo : elle apparaît ici en quelques secondes.</string>
     <!-- "Hôte pour l’appareil : 192.168.43.1 · port 2121" -->
     <string name="home_camera_host">Hôte pour l’appareil : %1$s · port %2$d</string>
-    <string name="home_take_picture_app">Prenez une photo et laissez l’application de votre appareil l’envoyer.</string>
-    <string name="home_hotspot_notice">Vos appareils FTP ne peuvent pas se connecter tant qu’il est désactivé.</string>
     <string name="home_host_changed">L’adresse de votre point d’accès a changé</string>
     <string name="home_host_changed_text">Sur l’appareil, réglez l’hôte FTP sur %1$s (c’était %2$s).</string>
     <string name="home_phone_entry">Développer les photos prises avec ce téléphone</string>
@@ -386,11 +361,6 @@
     <string name="onboard_card_now">Développer une carte maintenant</string>
     <string name="onboard_finish_no_test">Terminer sans photo de test</string>
     <string name="onboard_welcome_title">Le rendu d’une vraie pellicule, directement depuis votre appareil.</string>
-    <string name="onboard_welcome_text">Votre appareil envoie chaque photo à ce téléphone. Bromide la développe comme le ferait une vraie pellicule, et l’enregistre dans votre galerie, quelques secondes après le déclenchement.</string>
-    <string name="onboard_welcome_need">La configuration prend quelques minutes, une seule fois. Il vous faut :</string>
-    <string name="onboard_welcome_camera">Votre appareil. La plupart des appareils avec Wi-Fi ou Bluetooth fonctionnent, quelle que soit la marque.</string>
-    <string name="onboard_welcome_no_wifi">Pas de Wi-Fi ? Vous pouvez quand même développer les photos depuis la carte mémoire.</string>
-    <string name="onboard_welcome_no_camera">Pas d’appareil sous la main ? Bromide développe aussi les photos prises avec ce téléphone.</string>
     <!-- Small capitalized labels above each step's title -->
     <string name="onboard_kicker_camera">Votre appareil</string>
     <string name="onboard_kicker_wifi">Wi-Fi</string>
@@ -398,29 +368,24 @@
     <string name="onboard_kicker_card">Carte mémoire</string>
     <string name="onboard_kicker_test">Test</string>
     <string name="onboard_brand_title">Avec quel appareil photographiez-vous ?</string>
-    <string name="onboard_brand_text">Bromide affiche les étapes adaptées. Vous pourrez ajouter d’autres appareils plus tard.</string>
     <string name="onboard_method_title">Comment doit-il envoyer les photos ?</string>
     <string name="onboard_tag_most">La plupart des appareils</string>
-    <string name="onboard_method_app">Fonctionne avec presque tous les appareils dotés du Wi-Fi ou du Bluetooth. L’application reçoit vos photos sur le téléphone, et Bromide développe chacune d’elles.</string>
+    <string name="onboard_method_app">Tout appareil avec Wi-Fi ou Bluetooth.</string>
     <string name="onboard_method_ftp_title">Directement à Bromide (FTP)</string>
     <string name="onboard_tag_fastest">Le plus rapide · RAW</string>
     <!-- %1$s: camera models, "a7 IV, a7S III, a1" -->
-    <string name="onboard_method_ftp_examples">Pas d’application intermédiaire, et les fichiers RAW passent. Uniquement sur les appareils avec envoi FTP, comme les %1$s.</string>
-    <string name="onboard_method_ftp_few">Pas d’application intermédiaire, et les fichiers RAW passent. Uniquement sur les appareils avec envoi FTP, ce que peu de modèles %1$s proposent.</string>
+    <string name="onboard_method_ftp_examples">Sans appli, RAW compris. Seulement les appareils avec envoi FTP, comme les %1$s.</string>
+    <string name="onboard_method_ftp_few">Sans appli, RAW compris. Peu de modèles %1$s ont l’envoi FTP.</string>
     <string name="onboard_tag_no_wifi">Sans Wi-Fi</string>
-    <string name="onboard_method_card">Après la prise de vue, branchez la carte sur ce téléphone avec un lecteur de cartes USB-C. Pleine taille, RAW compris.</string>
-    <string name="onboard_method_not_sure">Vous hésitez ? Cherchez « FTP » dans le menu réseau de votre appareil. S’il n’y est pas, utilisez l’application.</string>
+    <string name="onboard_method_card">Avec un lecteur de carte USB-C, après la prise de vue. RAW compris.</string>
+    <string name="onboard_method_not_sure">Vous hésitez ? Cherchez « FTP » dans le menu réseau de l’appareil.</string>
     <string name="onboard_hotspot_title">Activez votre point d’accès</string>
-    <string name="onboard_hotspot_text">Votre appareil va se connecter au point d’accès de votre téléphone. Pas besoin d’Internet.</string>
     <string name="onboard_open_hotspot">Ouvrir les réglages du point d’accès</string>
-    <string name="onboard_hotspot_tip">Astuce : donnez à votre point d’accès un nom et un mot de passe simples. Vous les saisirez une fois sur l’appareil.</string>
     <string name="onboard_hotspot_on">Point d’accès activé</string>
     <string name="onboard_join_title">Connectez-y l’appareil</string>
-    <string name="onboard_join_text">Sur l’appareil, rejoignez le point d’accès de votre téléphone comme n’importe quel réseau Wi-Fi.</string>
-    <string name="onboard_join_generic">Regardez dans le menu réseau ou Wi-Fi de l’appareil. Sur certains appareils, on choisit le réseau en configurant le FTP, à l’étape suivante.</string>
-    <string name="onboard_join_pick">Choisissez le nom de votre point d’accès et saisissez son mot de passe.</string>
+    <string name="onboard_join_generic">Dans le menu réseau ou Wi-Fi de l’appareil. Certains le choisissent pendant le réglage FTP, à l’étape suivante.</string>
+    <string name="onboard_join_pick">Choisissez votre point d’accès et tapez son mot de passe.</string>
     <string name="onboard_ftp_title">Indiquez à l’appareil où envoyer les photos</string>
-    <string name="onboard_menu_vary">Les noms des menus varient un peu selon les modèles.</string>
     <string name="onboard_ftp_generic">Dans le menu réseau de l’appareil, ajoutez un serveur FTP (il peut s’appeler transfert FTP ou envoi FTP).</string>
     <string name="onboard_ftp_enter">Saisissez ces valeurs :</string>
     <string name="onboard_ftp_host">Nom d’hôte / adresse du serveur</string>
@@ -431,26 +396,21 @@
     <string name="onboard_ftp_secure">Protocole sécurisé (FTPS/SFTP) : désactivé</string>
     <!-- %1$s is the FTP user name, "film" -->
     <string name="onboard_ftp_user">Utilisateur : %1$s   ·   Mot de passe : n’importe lequel (ex. film)</string>
-    <string name="onboard_ftp_raw">Vous photographiez en RAW+JPEG ? Envoyez les deux pour la meilleure qualité : le JPEG apparaît d’abord, puis la version RAW le remplace. N’envoyer que les JPEG fonctionne aussi, et c’est plus rapide.</string>
+    <string name="onboard_ftp_raw">RAW+JPEG ? Envoyez les deux : le RAW remplace le JPEG à son arrivée.</string>
     <string name="onboard_waiting_connect">En attente de la connexion de l’appareil…</string>
     <string name="onboard_starting">Démarrage de Bromide…</string>
     <string name="onboard_access_title">Montrez à Bromide où arrivent les photos</string>
-    <string name="onboard_access_text">%1$s enregistre les photos qu’elle reçoit dans un dossier de ce téléphone, en général dans DCIM ou Pictures, au nom de l’application. Choisissez ce dossier : Bromide ne voit que son contenu, jamais le reste de vos photos.</string>
-    <string name="onboard_access_text_other">L’application de votre appareil enregistre les photos qu’elle reçoit dans un dossier de ce téléphone, en général dans DCIM ou Pictures, au nom de l’application. Choisissez ce dossier : Bromide ne voit que son contenu, jamais le reste de vos photos.</string>
+    <string name="onboard_access_text">Choisissez le dossier où %1$s enregistre les photos, en général dans DCIM ou Pictures.</string>
+    <string name="onboard_access_text_other">Choisissez le dossier où l’application de votre appareil enregistre les photos, en général dans DCIM ou Pictures.</string>
     <!-- %1$s is a brand, "Sony" -->
-    <string name="onboard_access_only">Il ne récupère que les photos prises par un appareil %1$s. Les photos du téléphone et les captures d’écran ne sont pas touchées, et les originaux restent là où l’application les a enregistrés.</string>
-    <string name="onboard_access_only_other">Il ne récupère que les photos prises par un appareil photo. Les photos du téléphone et les captures d’écran ne sont pas touchées, et les originaux restent là où l’application les a enregistrés.</string>
     <string name="onboard_pair_title">Associez l’appareil à %1$s</string>
     <string name="onboard_pair_title_other">Associez l’appareil à son application</string>
-    <string name="onboard_pair_install">Installez %1$s et associez-y votre appareil. L’application vous guide.</string>
-    <string name="onboard_pair_install_other">Installez l’application du fabricant de votre appareil et associez-y l’appareil. L’application vous guide.</string>
+    <string name="onboard_pair_install">Installez %1$s et associez-y votre appareil.</string>
+    <string name="onboard_pair_install_other">Installez l’application du fabricant et associez-y l’appareil.</string>
     <string name="onboard_find_app">Trouver %1$s sur Google Play</string>
-    <string name="onboard_pair_size">Choisissez la plus grande taille de photo proposée par l’application. Les petites copies (souvent 2 Mpx) fonctionnent, mais paraissent molles une fois développées.</string>
-    <string name="onboard_pair_keep">Laissez Bromide tourner (il affiche une notification). L’application de l’appareil peut rester en arrière-plan.</string>
+    <string name="onboard_pair_size">Choisissez la plus grande taille de photo proposée.</string>
     <string name="onboard_card_title">Développer depuis la carte</string>
-    <string name="onboard_card_text">Après une séance, insérez la carte dans un lecteur de cartes USB-C branché sur ce téléphone, puis ouvrez « Développer depuis une carte mémoire » dans les paramètres de Bromide.</string>
-    <string name="onboard_card_text2">Bromide développe chaque photo en pleine taille, RAW compris, avec le film que vous choisissez.</string>
-    <string name="onboard_card_later">Si votre appareil gagne le Wi-Fi plus tard (ou si vous en prenez un qui l’a), ajoutez-le dans Paramètres → Mes appareils.</string>
+    <string name="onboard_card_text">Après la prise de vue, branchez la carte avec un lecteur USB-C et ouvrez Développer depuis la carte.</string>
     <string name="onboard_it_works">Ça marche !</string>
     <string name="onboard_take_photo">Prenez une photo</string>
     <string name="onboard_developed_as">Développée en %1$s.</string>
@@ -458,11 +418,7 @@
     <!-- %1$s: film codes, "portra400, portra160, portra800, gold200" -->
     <string name="onboard_tip_ftp_film">Astuce : pour changer de film depuis l’appareil, ajoutez un serveur FTP par film et utilisez le code du film comme nom d’utilisateur (%1$s…).</string>
     <string name="onboard_from_now_app">Désormais : ouvrez Bromide, photographiez, et laissez l’application envoyer vos photos.</string>
-    <string name="onboard_tip_camera_film">Astuce : dans Paramètres → Mes appareils, vous pouvez donner à chaque appareil son propre film.</string>
-    <string name="onboard_press_shutter">Déclenchez. La photo arrive ici quelques secondes plus tard.</string>
-    <string name="onboard_send_from_app">Prenez une photo, ou envoyez-en une depuis l’application. Une fois qu’elle est enregistrée sur le téléphone, Bromide la développe ici.</string>
-    <string name="onboard_nothing_yet">Toujours rien ? Ouvrez la galerie de l’application pour vérifier que la photo est arrivée sur le téléphone. Bromide récupère les photos prises par un appareil %1$s après que vous l’avez ajouté ici.</string>
-    <string name="onboard_nothing_yet_other">Toujours rien ? Ouvrez la galerie de l’application pour vérifier que la photo est arrivée sur le téléphone. Bromide récupère les photos prises par un appareil photo après que vous l’avez ajouté ici.</string>
+    <string name="onboard_nothing_yet">Rien encore ? Vérifiez que la photo est arrivée dans la galerie de l’appli.</string>
     <string name="skip">Passer</string>
 
     <string name="roll_title">Pellicule offerte</string>
@@ -532,13 +488,11 @@
         <item quantity="other">%1$d photos seront développées dès que Bromide sera débloqué.</item>
     </plurals>
     <string name="settings_discard_latent">Supprimer les photos en attente</string>
-    <string name="onboard_folder_hint">Vous ne savez pas lequel ? Choisissez DCIM : Bromide regarde aussi dans les dossiers qu’il contient.</string>
+    <string name="onboard_folder_hint">Vous hésitez ? Choisissez DCIM.</string>
     <string name="onboard_folder_ok">Bromide cherche les nouvelles photos dans :</string>
     <string name="onboard_add_folder">Ajouter un autre dossier</string>
     <string name="onboard_choose_folder">Choisir le dossier</string>
-    <string name="home_will_ask_folder">Bromide vous demandera dans quel dossier l’application de votre appareil enregistre les photos.</string>
-    <string name="home_no_folder">Bromide ne sait pas où l’application de votre appareil enregistre les photos</string>
-    <string name="home_no_folder_text">Montrez-lui ce dossier une fois. Il ne regarde que là.</string>
+    <string name="home_no_folder">Dossier de l’appli non choisi</string>
     <string name="choose">Choisir</string>
     <string name="settings_app_folders">Dossiers des applications d’appareil</string>
     <string name="settings_add_folder">Ajouter un dossier</string>

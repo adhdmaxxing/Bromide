@@ -286,17 +286,6 @@ private fun Welcome() {
     Wordmark(size = 48.sp)
     VSpace(10.dp)
     Text(stringResource(R.string.onboard_welcome_title), style = MaterialTheme.typography.titleLarge)
-    VSpace(18.dp)
-    Text(
-        stringResource(R.string.onboard_welcome_text),
-        color = FB.Muted
-    )
-    VSpace(24.dp)
-    Text(stringResource(R.string.onboard_welcome_need), style = MaterialTheme.typography.titleMedium)
-    VSpace(8.dp)
-    Bullet(stringResource(R.string.onboard_welcome_camera))
-    Bullet(stringResource(R.string.onboard_welcome_no_wifi))
-    Bullet(stringResource(R.string.onboard_welcome_no_camera))
 }
 
 @Composable
@@ -318,8 +307,7 @@ private fun Numbered(n: Int, text: String) {
 @Composable
 private fun BrandStep(selected: Brand?, onPick: (Brand) -> Unit) {
     StepTitle(stringResource(R.string.onboard_kicker_camera), stringResource(R.string.onboard_brand_title))
-    Text(stringResource(R.string.onboard_brand_text), color = FB.Muted)
-    VSpace(16.dp)
+    VSpace(8.dp)
     Brand.entries.chunked(2).forEach { row ->
         Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             row.forEach { brand ->
@@ -389,16 +377,12 @@ private fun Choice(title: String, tag: String, text: String, selected: Boolean, 
 private fun HotspotStep(host: String?) {
     val context = LocalContext.current
     StepTitle(stringResource(R.string.onboard_kicker_wifi), stringResource(R.string.onboard_hotspot_title))
-    Text(stringResource(R.string.onboard_hotspot_text), color = FB.Muted)
-    VSpace(20.dp)
+    VSpace(12.dp)
     if (host == null) {
         Button(shape = ButtonShape, onClick = { openHotspotSettings(context) }, modifier = Modifier.fillMaxWidth().height(52.dp),
                colors = ButtonDefaults.buttonColors(containerColor = FB.Halation, contentColor = FB.OnPhoto)) {
             Text(stringResource(R.string.onboard_open_hotspot))
         }
-        VSpace(12.dp)
-        Text(stringResource(R.string.onboard_hotspot_tip),
-             color = FB.Muted, style = MaterialTheme.typography.bodyMedium)
     } else {
         Check(stringResource(R.string.onboard_hotspot_on))
     }
@@ -407,8 +391,7 @@ private fun HotspotStep(host: String?) {
 @Composable
 private fun JoinStep(brand: Brand) {
     StepTitle(stringResource(R.string.onboard_kicker_wifi), stringResource(R.string.onboard_join_title))
-    Text(stringResource(R.string.onboard_join_text), color = FB.Muted)
-    VSpace(16.dp)
+    VSpace(8.dp)
     if (brand.joinPath != null) {
         MenuPath(brand.label(LocalResources.current), stringResource(brand.joinPath))
     } else {
@@ -423,7 +406,6 @@ private fun FtpStep(brand: Brand, host: String?, port: Int, user: String, passwo
     StepTitle("FTP", stringResource(R.string.onboard_ftp_title))
     if (brand.ftpPath != null) {
         MenuPath(brand.label(LocalResources.current), stringResource(brand.ftpPath))
-        Text(stringResource(R.string.onboard_menu_vary), color = FB.Muted, style = MaterialTheme.typography.bodyMedium)
     } else {
         Text(stringResource(R.string.onboard_ftp_generic),
              color = FB.Muted)
@@ -462,12 +444,6 @@ private fun AccessStep(brand: Brand, folders: List<Uri>, onAdd: () -> Unit, onRe
     Text(if (brand == Brand.Other) stringResource(R.string.onboard_access_text_other)
          else stringResource(R.string.onboard_access_text, brand.app(res)), color = FB.Muted)
     VSpace(12.dp)
-    Text(
-        if (brand == Brand.Other) stringResource(R.string.onboard_access_only_other)
-        else stringResource(R.string.onboard_access_only, brand.label(res)),
-        color = FB.Muted
-    )
-    VSpace(12.dp)
     Text(stringResource(R.string.onboard_folder_hint), color = FB.Muted)
     VSpace(20.dp)
     if (folders.isNotEmpty()) {
@@ -497,18 +473,12 @@ private fun PairAppStep(brand: Brand) {
     }
     Numbered(2, stringResource(brand.autoSend))
     Numbered(3, stringResource(R.string.onboard_pair_size))
-    Numbered(4, stringResource(R.string.onboard_pair_keep))
 }
 
 @Composable
 private fun CardStep() {
     StepTitle(stringResource(R.string.onboard_kicker_card), stringResource(R.string.onboard_card_title))
     Text(stringResource(R.string.onboard_card_text), color = FB.Muted)
-    VSpace(12.dp)
-    Text(stringResource(R.string.onboard_card_text2), color = FB.Muted)
-    VSpace(12.dp)
-    Text(stringResource(R.string.onboard_card_later),
-         color = FB.Muted, style = MaterialTheme.typography.bodyMedium)
 }
 
 @Composable
@@ -527,17 +497,9 @@ private fun FirstPhotoStep(brand: Brand, link: Link, latest: Developed?, cameraC
         } else {
             Text(stringResource(R.string.onboard_from_now_app), color = FB.Muted)
         }
-        VSpace(10.dp)
-        Text(stringResource(R.string.onboard_tip_camera_film),
-             style = MaterialTheme.typography.bodyMedium, color = FB.Muted)
     } else {
         if (cameraConnected) Check(stringResource(R.string.home_connected))
         VSpace(8.dp)
-        Text(
-            stringResource(if (link == Link.Ftp) R.string.onboard_press_shutter else R.string.onboard_send_from_app),
-            color = FB.Muted
-        )
-        VSpace(18.dp)
         Row(verticalAlignment = Alignment.CenterVertically) {
             PulseDot(FB.Accent, pulsing = true)
             Spacer(Modifier.width(10.dp))
@@ -545,8 +507,7 @@ private fun FirstPhotoStep(brand: Brand, link: Link, latest: Developed?, cameraC
         }
         if (link == Link.App) {
             VSpace(18.dp)
-            Text(if (brand == Brand.Other) stringResource(R.string.onboard_nothing_yet_other)
-                 else stringResource(R.string.onboard_nothing_yet, brand.label(LocalResources.current)), style = MaterialTheme.typography.bodyMedium, color = FB.Muted)
+            Text(stringResource(R.string.onboard_nothing_yet), style = MaterialTheme.typography.bodyMedium, color = FB.Muted)
         }
     }
 }

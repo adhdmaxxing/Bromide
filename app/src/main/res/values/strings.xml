@@ -176,7 +176,6 @@
     <string name="delete">Delete</string>
     <string name="share_photo">Share photo</string>
     <!-- My cameras -->
-    <string name="cameras_intro">Bromide listens to all your cameras at once, and tells their photos apart by brand and model.</string>
     <string name="cameras_none">No camera yet.</string>
     <string name="camera_name">Camera name</string>
     <string name="camera_film_for">Film for %1$s</string>
@@ -218,12 +217,7 @@
     <!-- On the preview: hold to see the photo without film -->
     <string name="film_original">ORIGINAL</string>
     <string name="film_hold_compare">HOLD TO COMPARE</string>
-    <string name="film_zoom_hint">Pinch or double-tap to zoom in on the grain.</string>
-    <string name="film_about_bw">Black &amp; white films are Bromide\'s own negative-and-paper model.</string>
-    <string name="film_about_color">Color and tone from spektrafilm\'s simulation of this film\'s datasheet, printed as a lab would.</string>
     <string name="film_reset_all">Reset all</string>
-    <string name="film_saved">Saved with this film and used for the next photos you take with it. Tap a value to reset it.</string>
-    <string name="film_saved_phone">Saved with this film, so your cameras use them too when they shoot on it. Tap a value to reset it.</string>
     <string name="film_chosen_phone">Chosen for your phone photos</string>
     <string name="film_use_phone">Use for these phone photos</string>
     <string name="film_loaded">Loaded in your camera</string>
@@ -234,18 +228,15 @@
     <string name="look_light">Light</string>
     <string name="look_exposure">Exposure</string>
     <string name="look_halation">Halation</string>
-    <string name="look_halation_hint">The red glow around lights. Strongest on films without an anti-halation layer, like CineStill.</string>
     <string name="look_color_group">Color</string>
     <!-- A colored filter on the lens, for black & white films -->
     <string name="look_filter">Filter</string>
-    <string name="look_filter_hint">Like a filter on the lens: orange darkens blue skies, blue brightens them.</string>
     <!-- Saturation -->
     <string name="look_color">Color</string>
     <string name="look_warmth">Warmth</string>
     <string name="look_tint">Tint</string>
     <string name="look_lab">Lab</string>
     <string name="look_auto_print">Auto-print</string>
-    <string name="look_lab_hint">Evens out exposure the way a photo lab\'s printer would. Off prints exactly as shot.</string>
     <string name="look_orange">orange</string>
     <string name="look_blue">blue</string>
     <string name="look_warm">warm</string>
@@ -276,20 +267,14 @@
     <!-- Phone photos -->
     <string name="phone_title">Phone photos</string>
     <string name="phone_choose_others">Choose others</string>
-    <string name="phone_intro">Photos taken with this phone, developed as film. Pick some from your library: Bromide saves film copies and leaves the originals as they are.</string>
     <string name="phone_choose">Choose photos</string>
     <!-- %1$s is a folder, Pictures/Bromide/Phone -->
-    <string name="phone_where">Developed copies go to %1$s, apart from your camera\'s photos.</string>
     <plurals name="phone_picked">
         <item quantity="one">%d photo picked</item>
         <item quantity="other">%d photos picked</item>
     </plurals>
-    <string name="phone_film_separate">Separate from your camera\'s</string>
     <string name="adjust">Adjust</string>
     <string name="home_adjust_film">Adjust film</string>
-    <string name="phone_size_full">As big as the phone took it. Saved to %1$s.</string>
-    <string name="phone_size_half">Half the width and height: about four times faster. Saved to %1$s.</string>
-    <string name="phone_size_share">Small enough to share anywhere, and quickest. Saved to %1$s.</string>
     <string name="phone_develop_one">Develop this photo</string>
     <plurals name="develop_n">
         <item quantity="one">Develop %d photo</item>
@@ -297,10 +282,9 @@
     </plurals>
     <!-- "3 of 12" -->
     <string name="progress_of">%1$d of %2$d</string>
-    <string name="phone_background">Runs in the background: you can leave Bromide, the notification shows how it\'s going.</string>
     <string name="phone_developed">%1$d developed</string>
     <!-- Develop from a memory card -->
-    <string name="card_intro">Plug your camera\'s card into the phone with a USB-C card reader. Bromide develops the originals at full quality, RAW when there is one, with the same film each photo got on the phone.</string>
+    <string name="card_intro">Connect the card with a USB-C card reader.</string>
     <string name="card_no_raw">This phone can\'t decode RAW files, so only JPEGs will be developed.</string>
     <string name="card_choose">Choose the card\'s DCIM folder</string>
     <string name="card_choose_other">Choose another folder</string>
@@ -312,7 +296,6 @@
     <string name="card_same_film">Same film as on the phone</string>
     <string name="card_same_film_desc">%1$d of these were developed on this phone</string>
     <string name="card_one_film">One film for all</string>
-    <string name="card_one_film_desc">Develop every photo with the same film</string>
     <string name="card_saved_to">Saved to %1$s.</string>
     <string name="card_nothing">Nothing to develop</string>
     <plurals name="card_done">
@@ -321,27 +304,19 @@
     </plurals>
     <!-- Home -->
     <string name="home_all_films">All %1$d films</string>
-    <string name="home_card_title">Develop from your card</string>
-    <string name="home_card_text">Plug the camera\'s card into this phone with a USB-C card reader.</string>
     <string name="home_add_wifi_camera">Add a camera with Wi-Fi</string>
     <string name="home_setup_button">Set up my camera</string>
     <string name="hotspot_off">Hotspot is off</string>
-    <string name="home_hotspot_text">Your camera connects through your phone\'s hotspot. Turn it on and Bromide is ready to go.</string>
-    <string name="home_hotspot_text_running">Your camera connects through your phone\'s hotspot. Turn it on and Bromide picks it up right away.</string>
     <string name="home_turn_on_hotspot">Turn on hotspot</string>
     <string name="turn_on">Turn on</string>
     <string name="home_ready">Ready when you are</string>
-    <string name="home_tap_start">Tap Start, then shoot.</string>
     <string name="developing">Developing…</string>
     <string name="home_connected">Camera connected</string>
     <string name="home_waiting">Waiting for photos</string>
     <string name="home_developed_session">%1$d developed this session</string>
     <string name="home_in_queue">%1$d in the queue</string>
-    <string name="home_take_picture">Take a picture: it shows up here in a few seconds.</string>
     <!-- "Camera host: 192.168.43.1 · port 2121" -->
     <string name="home_camera_host">Camera host: %1$s · port %2$d</string>
-    <string name="home_take_picture_app">Take a picture and let your camera app send it.</string>
-    <string name="home_hotspot_notice">Your FTP cameras can\'t connect until it\'s on.</string>
     <string name="home_host_changed">Your hotspot\'s address changed</string>
     <string name="home_host_changed_text">On the camera, set the FTP host to %1$s (it was %2$s).</string>
     <string name="home_phone_entry">Develop pictures taken with this phone</string>
@@ -363,11 +338,6 @@
     <string name="onboard_card_now">Develop a card now</string>
     <string name="onboard_finish_no_test">Finish without a test photo</string>
     <string name="onboard_welcome_title">Real film looks, straight from your camera.</string>
-    <string name="onboard_welcome_text">Your camera sends each photo to this phone. Bromide develops it as a real film stock would, and saves it to your gallery, seconds after you press the shutter.</string>
-    <string name="onboard_welcome_need">Setup takes a few minutes, once. You\'ll need:</string>
-    <string name="onboard_welcome_camera">Your camera. Most cameras with Wi-Fi or Bluetooth work, from any brand.</string>
-    <string name="onboard_welcome_no_wifi">No Wi-Fi? You can still develop photos from the memory card.</string>
-    <string name="onboard_welcome_no_camera">No camera with you? Bromide develops photos taken with this phone too.</string>
     <!-- Small capitalized labels above each step's title -->
     <string name="onboard_kicker_camera">Your camera</string>
     <string name="onboard_kicker_wifi">Wi-Fi</string>
@@ -375,29 +345,24 @@
     <string name="onboard_kicker_card">Memory card</string>
     <string name="onboard_kicker_test">Test</string>
     <string name="onboard_brand_title">What camera do you shoot with?</string>
-    <string name="onboard_brand_text">Bromide shows the right steps for it. You can add more cameras later.</string>
     <string name="onboard_method_title">How should it send photos?</string>
     <string name="onboard_tag_most">Most cameras</string>
-    <string name="onboard_method_app">Works with almost any camera that has Wi-Fi or Bluetooth. The app receives your photos on the phone, and Bromide develops each one.</string>
+    <string name="onboard_method_app">Any camera with Wi-Fi or Bluetooth.</string>
     <string name="onboard_method_ftp_title">Straight to Bromide (FTP)</string>
     <string name="onboard_tag_fastest">Fastest · RAW</string>
     <!-- %1$s: camera models, "a7 IV, a7S III, a1" -->
-    <string name="onboard_method_ftp_examples">No app in between, and RAW files come through. Only on cameras with FTP upload, like the %1$s.</string>
-    <string name="onboard_method_ftp_few">No app in between, and RAW files come through. Only on cameras with FTP upload, which few %1$s models have.</string>
+    <string name="onboard_method_ftp_examples">No app in between, RAW included. Only cameras with FTP upload, like the %1$s.</string>
+    <string name="onboard_method_ftp_few">No app in between, RAW included. Few %1$s models have FTP upload.</string>
     <string name="onboard_tag_no_wifi">No Wi-Fi</string>
-    <string name="onboard_method_card">After shooting, plug the card into this phone with a USB-C card reader. Full size, RAW included.</string>
-    <string name="onboard_method_not_sure">Not sure? Look for \"FTP\" in your camera\'s network menu. If it isn\'t there, use the app.</string>
+    <string name="onboard_method_card">With a USB-C card reader, after shooting. RAW included.</string>
+    <string name="onboard_method_not_sure">Not sure? Look for FTP in the camera\'s network menu.</string>
     <string name="onboard_hotspot_title">Turn on your hotspot</string>
-    <string name="onboard_hotspot_text">Your camera will join your phone\'s hotspot. No internet is needed.</string>
     <string name="onboard_open_hotspot">Open hotspot settings</string>
-    <string name="onboard_hotspot_tip">Tip: give your hotspot a simple name and password. You\'ll type them on the camera once.</string>
     <string name="onboard_hotspot_on">Hotspot is on</string>
     <string name="onboard_join_title">Connect the camera to it</string>
-    <string name="onboard_join_text">On the camera, join your phone\'s hotspot like any Wi-Fi network.</string>
-    <string name="onboard_join_generic">Look in the camera\'s network or Wi-Fi menu. On some cameras you pick the network while setting up FTP, in the next step.</string>
-    <string name="onboard_join_pick">Pick your hotspot\'s name and type its password.</string>
+    <string name="onboard_join_generic">In the camera\'s network or Wi-Fi menu. Some cameras pick it during FTP setup, in the next step.</string>
+    <string name="onboard_join_pick">Pick your hotspot and type its password.</string>
     <string name="onboard_ftp_title">Tell the camera where to send photos</string>
-    <string name="onboard_menu_vary">Menu names vary a little between models.</string>
     <string name="onboard_ftp_generic">In the camera\'s network menu, add an FTP server (it may be called FTP transfer or FTP upload).</string>
     <string name="onboard_ftp_enter">Enter these values:</string>
     <string name="onboard_ftp_host">Host name / server address</string>
@@ -408,26 +373,21 @@
     <string name="onboard_ftp_secure">Secure protocol (FTPS/SFTP): Off</string>
     <!-- %1$s is the FTP user name, "film" -->
     <string name="onboard_ftp_user">User: %1$s   ·   Password: anything (e.g. film)</string>
-    <string name="onboard_ftp_raw">Shooting RAW+JPEG? Send both for the best quality: the JPEG appears first, then the RAW version replaces it. Sending only JPEGs also works, and is faster.</string>
+    <string name="onboard_ftp_raw">RAW+JPEG? Send both: the RAW replaces the JPEG when it arrives.</string>
     <string name="onboard_waiting_connect">Waiting for the camera to connect…</string>
     <string name="onboard_starting">Starting Bromide…</string>
     <string name="onboard_access_title">Show Bromide where the photos land</string>
-    <string name="onboard_access_text">%1$s saves the photos it receives in a folder on this phone, usually in DCIM or Pictures and named after the app. Pick that folder: Bromide only sees what\'s in it, never the rest of your photos.</string>
-    <string name="onboard_access_text_other">Your camera\'s app saves the photos it receives in a folder on this phone, usually in DCIM or Pictures and named after the app. Pick that folder: Bromide only sees what\'s in it, never the rest of your photos.</string>
+    <string name="onboard_access_text">Pick the folder where %1$s saves photos, usually in DCIM or Pictures.</string>
+    <string name="onboard_access_text_other">Pick the folder where your camera\'s app saves photos, usually in DCIM or Pictures.</string>
     <!-- %1$s is a brand, "Sony" -->
-    <string name="onboard_access_only">It only picks up photos taken by a %1$s camera. Your phone\'s own photos and screenshots are left alone, and the originals stay where the app saved them.</string>
-    <string name="onboard_access_only_other">It only picks up photos taken by a camera. Your phone\'s own photos and screenshots are left alone, and the originals stay where the app saved them.</string>
     <string name="onboard_pair_title">Pair the camera with %1$s</string>
     <string name="onboard_pair_title_other">Pair the camera with its app</string>
-    <string name="onboard_pair_install">Install %1$s and pair your camera in it. The app guides you.</string>
-    <string name="onboard_pair_install_other">Install your camera maker\'s app and pair the camera in it. The app guides you.</string>
+    <string name="onboard_pair_install">Install %1$s and pair your camera in it.</string>
+    <string name="onboard_pair_install_other">Install your camera maker\'s app and pair the camera in it.</string>
     <string name="onboard_find_app">Find %1$s on Google Play</string>
-    <string name="onboard_pair_size">Pick the largest photo size the app offers. Small copies (often 2 MP) work, but look soft once developed.</string>
-    <string name="onboard_pair_keep">Keep Bromide running (it shows a notification). The camera app can stay in the background.</string>
+    <string name="onboard_pair_size">Pick the largest photo size the app offers.</string>
     <string name="onboard_card_title">Develop from the card</string>
-    <string name="onboard_card_text">After a shoot, put the card in a USB-C card reader plugged into this phone, and open Develop from card in Bromide\'s settings.</string>
-    <string name="onboard_card_text2">Bromide develops every photo at full size, RAW included, with the film you pick.</string>
-    <string name="onboard_card_later">If your camera gets Wi-Fi later (or you get one that has it), add it in Settings → My cameras.</string>
+    <string name="onboard_card_text">After a shoot, plug the card in with a USB-C card reader and open Develop from card.</string>
     <string name="onboard_it_works">It works!</string>
     <string name="onboard_take_photo">Take a photo</string>
     <string name="onboard_developed_as">Developed as %1$s.</string>
@@ -435,11 +395,7 @@
     <!-- %1$s: film codes, "portra400, portra160, portra800, gold200" -->
     <string name="onboard_tip_ftp_film">Tip: to switch film from the camera, add one FTP server per film and use the film\'s code as the user name (%1$s…).</string>
     <string name="onboard_from_now_app">From now on: open Bromide, shoot, and let the app send your photos.</string>
-    <string name="onboard_tip_camera_film">Tip: in Settings → My cameras, you can give each camera its own film.</string>
-    <string name="onboard_press_shutter">Press the shutter. The photo arrives here a few seconds later.</string>
-    <string name="onboard_send_from_app">Take a photo, or send one from the app. When the app has saved it on the phone, Bromide develops it here.</string>
-    <string name="onboard_nothing_yet">Nothing yet? Open the app\'s gallery to check the photo arrived on the phone. Bromide picks up photos taken by a %1$s camera after you added it here.</string>
-    <string name="onboard_nothing_yet_other">Nothing yet? Open the app\'s gallery to check the photo arrived on the phone. Bromide picks up photos taken by a camera after you added it here.</string>
+    <string name="onboard_nothing_yet">Nothing yet? Check the photo arrived in the app\'s gallery.</string>
     <string name="skip">Skip</string>
 
     <!-- The free roll: the first 36 camera photos are free, then a one-time unlock. -->
@@ -505,13 +461,11 @@
     </plurals>
     <string name="settings_discard_latent">Discard waiting photos</string>
 <!--NEXT-->
-    <string name="onboard_folder_hint">Not sure which one? Pick DCIM: Bromide also looks in the folders inside it.</string>
+    <string name="onboard_folder_hint">Not sure? Pick DCIM.</string>
     <string name="onboard_folder_ok">Bromide looks for new photos in:</string>
     <string name="onboard_add_folder">Add another folder</string>
     <string name="onboard_choose_folder">Choose the folder</string>
-    <string name="home_will_ask_folder">Bromide will ask which folder your camera app saves photos in.</string>
-    <string name="home_no_folder">Bromide doesn\'t know where your camera app saves photos</string>
-    <string name="home_no_folder_text">Show it that folder once. It only looks in there.</string>
+    <string name="home_no_folder">Camera app folder not set</string>
     <string name="choose">Choose</string>
     <string name="settings_app_folders">Camera app folders</string>
     <string name="settings_add_folder">Add a folder</string>

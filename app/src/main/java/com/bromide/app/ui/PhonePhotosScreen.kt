@@ -99,17 +99,10 @@ fun PhonePhotosScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
         val photos = lab.photos
         if (photos.isEmpty()) {
             Column(Modifier.padding(horizontal = 20.dp)) {
-                Text(
-                    stringResource(R.string.phone_intro),
-                    color = FB.Muted
-                )
-                VSpace(20.dp)
+                VSpace(8.dp)
                 Button(shape = ButtonShape, colors = inkButton(), onClick = pick, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                     Text(stringResource(R.string.phone_choose))
                 }
-                VSpace(10.dp)
-                Text(stringResource(R.string.phone_where, FOLDER),
-                     color = FB.Muted, style = MaterialTheme.typography.bodyMedium)
             }
             return@Column
         }
@@ -168,8 +161,6 @@ fun PhonePhotosScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
         // Film: the phone's own pick, previewed on the photo above
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
             SectionTitle(stringResource(R.string.camera_film), Modifier.weight(1f))
-            Text(stringResource(R.string.phone_film_separate), style = MaterialTheme.typography.labelMedium, color = FB.Muted,
-                 modifier = Modifier.padding(end = 12.dp))
         }
         VSpace(8.dp)
         PhoneFilmCarousel(app, lab, photo, nav)
@@ -203,14 +194,6 @@ fun PhonePhotosScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
                                label = { Text(stringResource(s.label)) })
                 }
             }
-            Text(
-                stringResource(when (lab.size) {
-                    PhoneSize.Full -> R.string.phone_size_full
-                    PhoneSize.Half -> R.string.phone_size_half
-                    PhoneSize.Share -> R.string.phone_size_share
-                }, FOLDER),
-                color = FB.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp)
-            )
 
             VSpace(20.dp)
             // One batch at a time: a memory card being developed holds phone photos back.
@@ -231,8 +214,6 @@ fun PhonePhotosScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
                 VSpace(8.dp)
                 Text(stringResource(R.string.progress_of, batch.done, batch.total) + (if (batch.current.isNotEmpty()) " · ${batch.current}" else ""),
                      color = FB.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(stringResource(R.string.phone_background),
-                     color = FB.Muted, style = MaterialTheme.typography.bodyMedium)
                 VSpace(10.dp)
                 OutlinedButton(shape = ButtonShape, onClick = { lab.stop() }) { Text(stringResource(R.string.stop), color = FB.Paper) }
             }

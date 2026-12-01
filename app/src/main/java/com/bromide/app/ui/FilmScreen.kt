@@ -112,11 +112,6 @@ fun FilmScreen(app: AppState, stockId: String, forPhone: Boolean, onBack: () -> 
             )
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
-            Text(
-                stringResource(R.string.film_zoom_hint),
-                style = MaterialTheme.typography.bodySmall, color = FB.Muted,
-                modifier = Modifier.padding(start = 20.dp, top = 6.dp)
-            )
             if (photo == null) {
                 VSpace(8.dp)
                 PreviewSourceChips(app)
@@ -126,11 +121,6 @@ fun FilmScreen(app: AppState, stockId: String, forPhone: Boolean, onBack: () -> 
                 Text("${stock.iso} · ${stringResource(categoryRes(stock.category())).uppercase()}", style = MaterialTheme.typography.labelMedium, color = FB.Accent)
                 VSpace(6.dp)
                 Text(stringResource(stock.blurbRes()), style = MaterialTheme.typography.bodyLarge)
-                VSpace(4.dp)
-                Text(
-                    stringResource(if (stock.mono) R.string.film_about_bw else R.string.film_about_color),
-                    style = MaterialTheme.typography.bodyMedium, color = FB.Muted
-                )
             }
 
             Column(Modifier.padding(horizontal = 20.dp)) {
@@ -138,10 +128,6 @@ fun FilmScreen(app: AppState, stockId: String, forPhone: Boolean, onBack: () -> 
                     Text(stringResource(R.string.settings), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                     if (!look.isDefault) TextButton(onClick = { look = Look() }) { Text(stringResource(R.string.film_reset_all)) }
                 }
-                Text(
-                    stringResource(if (forPhone) R.string.film_saved_phone else R.string.film_saved),
-                    style = MaterialTheme.typography.bodyMedium, color = FB.Muted
-                )
                 val d = Look()
 
                 Group(stringResource(R.string.look_grain))
@@ -159,14 +145,12 @@ fun FilmScreen(app: AppState, stockId: String, forPhone: Boolean, onBack: () -> 
                 LookSlider(stringResource(R.string.look_halation), look.halation, d.halation, 0f..3f, times(res, look.halation)) {
                     look = look.copy(halation = it)
                 }
-                Hint(stringResource(R.string.look_halation_hint))
 
                 Group(stringResource(R.string.look_color_group))
                 if (stock.mono) {
                     LookSlider(stringResource(R.string.look_filter), look.warmth, d.warmth, -1f..1f, signed(res, look.warmth, R.string.look_orange, R.string.look_blue)) {
                         look = look.copy(warmth = snap(it))
                     }
-                    Hint(stringResource(R.string.look_filter_hint))
                 } else {
                     LookSlider(stringResource(R.string.look_color), look.color, d.color, 0f..2f, res.getString(R.string.value_times, look.color)) {
                         look = look.copy(color = it)
@@ -184,7 +168,6 @@ fun FilmScreen(app: AppState, stockId: String, forPhone: Boolean, onBack: () -> 
                            if (look.lab < 0.05f) res.getString(R.string.value_off) else res.getString(R.string.value_percent, look.lab * 100)) {
                     look = look.copy(lab = it)
                 }
-                Hint(stringResource(R.string.look_lab_hint))
             }
 
             VSpace(24.dp)
@@ -250,11 +233,6 @@ private fun Group(title: String) {
     VSpace(18.dp)
     SectionTitle(title)
     VSpace(2.dp)
-}
-
-@Composable
-private fun Hint(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = FB.Muted, modifier = Modifier.padding(bottom = 4.dp))
 }
 
 @Composable

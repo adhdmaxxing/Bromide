@@ -61,11 +61,6 @@ fun CamerasScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back)) }
             Text(stringResource(R.string.my_cameras), style = MaterialTheme.typography.titleLarge)
         }
-        Text(
-            stringResource(R.string.cameras_intro),
-            color = FB.Muted, style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
-        )
 
         if (app.cameras.isEmpty()) {
             Text(stringResource(R.string.cameras_none), modifier = Modifier.padding(20.dp))

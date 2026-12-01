@@ -179,7 +179,7 @@ fun FromCardScreen(app: AppState, onBack: () -> Unit) {
                           stringResource(R.string.card_same_film_desc, shots.count { it.base in recipes })) {
                     choice = FilmChoice.SameAsPhone
                 }
-                ChoiceRow(choice == FilmChoice.OneFilm, stringResource(R.string.card_one_film), stringResource(R.string.card_one_film_desc)) {
+                ChoiceRow(choice == FilmChoice.OneFilm, stringResource(R.string.card_one_film), null) {
                     choice = FilmChoice.OneFilm
                 }
                 if (choice == FilmChoice.OneFilm) {
@@ -240,7 +240,6 @@ fun FromCardScreen(app: AppState, onBack: () -> Unit) {
                     VSpace(8.dp)
                     Text(stringResource(R.string.progress_of, batch.done, batch.total) +
                              (if (batch.current.isNotEmpty()) " · ${batch.current}" else ""), color = FB.Muted)
-                    Text(stringResource(R.string.phone_background), color = FB.Muted, style = MaterialTheme.typography.bodyMedium)
                     VSpace(10.dp)
                     OutlinedButton(shape = ButtonShape, onClick = { DevelopService.stop(context) }) {
                         Text(stringResource(R.string.stop), color = FB.Paper)
@@ -268,13 +267,13 @@ private fun UnlockButton(roll: Roll.State) {
 }
 
 @Composable
-private fun ChoiceRow(selected: Boolean, title: String, subtitle: String, onClick: () -> Unit) {
+private fun ChoiceRow(selected: Boolean, title: String, subtitle: String?, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(9.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
         verticalAlignment = Alignment.Top) {
         RadioButton(selected = selected, onClick = onClick)
         Column(Modifier.weight(1f).padding(top = 10.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = FB.Muted)
+            subtitle?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = FB.Muted) }
         }
     }
 }

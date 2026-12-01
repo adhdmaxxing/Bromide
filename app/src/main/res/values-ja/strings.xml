@@ -185,7 +185,6 @@
     <string name="delete">削除</string>
     <string name="share_photo">写真を共有</string>
     <!-- My cameras -->
-    <string name="cameras_intro">Bromideはすべてのカメラを同時に待ち受け、メーカーと機種で写真を見分けます。</string>
     <string name="cameras_none">カメラはまだありません。</string>
     <string name="camera_name">カメラ名</string>
     <string name="camera_film_for">%1$sのフィルム</string>
@@ -227,12 +226,7 @@
     <!-- On the preview: hold to see the photo without film -->
     <string name="film_original">オリジナル</string>
     <string name="film_hold_compare">長押しで比較</string>
-    <string name="film_zoom_hint">ピンチまたはダブルタップで拡大すると、粒子を確認できます。</string>
-    <string name="film_about_bw">モノクロフィルムは、Bromide独自のネガと印画紙のモデルです。</string>
-    <string name="film_about_color">色と階調は、このフィルムのデータシートをもとにしたspektrafilmのシミュレーションで、ラボと同じようにプリントしています。</string>
     <string name="film_reset_all">すべてリセット</string>
-    <string name="film_saved">このフィルムに保存され、次にこのフィルムで撮る写真に使われます。値をタップするとリセットできます。</string>
-    <string name="film_saved_phone">このフィルムに保存されるので、カメラでこのフィルムを使うときにも適用されます。値をタップするとリセットできます。</string>
     <string name="film_chosen_phone">スマホの写真用に選択中</string>
     <string name="film_use_phone">このスマホの写真に使う</string>
     <string name="film_loaded">カメラに装填中</string>
@@ -243,18 +237,15 @@
     <string name="look_light">光</string>
     <string name="look_exposure">露出</string>
     <string name="look_halation">ハレーション</string>
-    <string name="look_halation_hint">光源のまわりの赤いにじみ。CineStillのように、ハレーション防止層のないフィルムで最も強く出ます。</string>
     <string name="look_color_group">色</string>
     <!-- A colored filter on the lens, for black & white films -->
     <string name="look_filter">フィルター</string>
-    <string name="look_filter_hint">レンズに付けるフィルターと同じく、オレンジは青空を暗く、ブルーは明るくします。</string>
     <!-- Saturation -->
     <string name="look_color">彩度</string>
     <string name="look_warmth">色温度</string>
     <string name="look_tint">色かぶり補正</string>
     <string name="look_lab">ラボ</string>
     <string name="look_auto_print">自動プリント</string>
-    <string name="look_lab_hint">写真ラボのプリンターのように露出をそろえます。オフにすると撮ったままプリントします。</string>
     <string name="look_orange">オレンジ</string>
     <string name="look_blue">ブルー</string>
     <string name="look_warm">暖色</string>
@@ -285,29 +276,22 @@
     <!-- Phone photos -->
     <string name="phone_title">スマホの写真</string>
     <string name="phone_choose_others">別の写真を選ぶ</string>
-    <string name="phone_intro">このスマホで撮った写真を、フィルムで現像します。ライブラリから選ぶと、Bromideはフィルム版のコピーを保存し、元の写真はそのまま残します。</string>
     <string name="phone_choose">写真を選ぶ</string>
     <!-- %1$s is a folder, Pictures/Bromide/Phone -->
-    <string name="phone_where">現像したコピーは、カメラの写真とは別に%1$sに保存されます。</string>
     <plurals name="phone_picked">
         <item quantity="other">%d枚を選択</item>
     </plurals>
-    <string name="phone_film_separate">カメラ用とは別</string>
     <string name="adjust">調整</string>
     <string name="home_adjust_film">フィルムを調整</string>
-    <string name="phone_size_full">スマホで撮ったままの大きさ。%1$sに保存されます。</string>
-    <string name="phone_size_half">幅と高さが半分になり、約4倍速く現像できます。%1$sに保存されます。</string>
-    <string name="phone_size_share">どこでも共有しやすい小さめのサイズで、いちばん速く仕上がります。%1$sに保存されます。</string>
     <string name="phone_develop_one">この写真を現像</string>
     <plurals name="develop_n">
         <item quantity="other">%d枚を現像</item>
     </plurals>
     <!-- "3 / 12" -->
     <string name="progress_of">%1$d / %2$d</string>
-    <string name="phone_background">バックグラウンドで動作します。Bromideを閉じても、進み具合は通知で確認できます。</string>
     <string name="phone_developed">%1$d枚を現像しました</string>
     <!-- Develop from a memory card -->
-    <string name="card_intro">USB-Cカードリーダーで、カメラのカードをスマホにつなぎます。Bromideは元データをフル画質で（RAWがあればRAWから）、スマホで使ったのと同じフィルムで現像します。</string>
+    <string name="card_intro">USB-Cカードリーダーでカードを接続してください。</string>
     <string name="card_no_raw">このスマホはRAWファイルをデコードできないため、JPEGのみ現像します。</string>
     <string name="card_choose">カードのDCIMフォルダを選ぶ</string>
     <string name="card_choose_other">別のフォルダを選ぶ</string>
@@ -318,7 +302,6 @@
     <string name="card_same_film">スマホと同じフィルム</string>
     <string name="card_same_film_desc">このうち%1$d枚はこのスマホで現像済みです</string>
     <string name="card_one_film">すべて同じフィルム</string>
-    <string name="card_one_film_desc">すべての写真を同じフィルムで現像します</string>
     <string name="card_saved_to">%1$sに保存されます。</string>
     <string name="card_nothing">現像する写真がありません</string>
     <plurals name="card_done">
@@ -326,27 +309,19 @@
     </plurals>
     <!-- Home -->
     <string name="home_all_films">全%1$d種のフィルム</string>
-    <string name="home_card_title">カードから現像</string>
-    <string name="home_card_text">USB-Cカードリーダーで、カメラのカードをこのスマホにつなぎます。</string>
     <string name="home_add_wifi_camera">Wi-Fi対応カメラを追加</string>
     <string name="home_setup_button">カメラを設定</string>
     <string name="hotspot_off">テザリングがオフです</string>
-    <string name="home_hotspot_text">カメラはスマホのテザリング経由で接続します。オンにすれば、Bromideの準備は完了です。</string>
-    <string name="home_hotspot_text_running">カメラはスマホのテザリング経由で接続します。オンにすると、Bromideがすぐにカメラを見つけます。</string>
     <string name="home_turn_on_hotspot">テザリングをオン</string>
     <string name="turn_on">オンにする</string>
     <string name="home_ready">準備OK</string>
-    <string name="home_tap_start">「開始」をタップして、撮影しましょう。</string>
     <string name="developing">現像中…</string>
     <string name="home_connected">カメラ接続中</string>
     <string name="home_waiting">写真を待っています</string>
     <string name="home_developed_session">今回%1$d枚を現像</string>
     <string name="home_in_queue">%1$d枚待ち</string>
-    <string name="home_take_picture">撮影すると、数秒でここに表示されます。</string>
     <!-- "カメラのホスト：192.168.43.1 · ポート 2121" -->
     <string name="home_camera_host">カメラのホスト：%1$s · ポート %2$d</string>
-    <string name="home_take_picture_app">撮影して、カメラアプリから送信してください。</string>
-    <string name="home_hotspot_notice">オンにするまで、FTPカメラは接続できません。</string>
     <string name="home_host_changed">テザリングのアドレスが変わりました</string>
     <string name="home_host_changed_text">カメラのFTPホストを%1$sに設定してください（以前は%2$s）。</string>
     <string name="home_phone_entry">このスマホで撮った写真を現像</string>
@@ -368,11 +343,6 @@
     <string name="onboard_card_now">今すぐカードを現像</string>
     <string name="onboard_finish_no_test">テスト撮影せずに完了</string>
     <string name="onboard_welcome_title">カメラから直接、本物のフィルムの写りを。</string>
-    <string name="onboard_welcome_text">カメラが写真を1枚ずつこのスマホに送ります。Bromideはそれを本物のフィルムと同じように現像し、シャッターを切って数秒後にはギャラリーに保存します。</string>
-    <string name="onboard_welcome_need">設定は最初に一度だけ、数分で終わります。必要なもの：</string>
-    <string name="onboard_welcome_camera">カメラ。Wi-FiかBluetoothを搭載したカメラなら、メーカーを問わずほとんど使えます。</string>
-    <string name="onboard_welcome_no_wifi">Wi-Fiがなくても、メモリーカードから写真を現像できます。</string>
-    <string name="onboard_welcome_no_camera">カメラが手元にない場合も、このスマホで撮った写真をBromideで現像できます。</string>
     <!-- Small labels above each step's title -->
     <string name="onboard_kicker_camera">カメラ</string>
     <string name="onboard_kicker_wifi">Wi-Fi</string>
@@ -380,29 +350,24 @@
     <string name="onboard_kicker_card">メモリーカード</string>
     <string name="onboard_kicker_test">テスト</string>
     <string name="onboard_brand_title">どのカメラで撮っていますか？</string>
-    <string name="onboard_brand_text">そのカメラに合った手順を表示します。カメラはあとから追加できます。</string>
     <string name="onboard_method_title">写真の送り方は？</string>
     <string name="onboard_tag_most">ほとんどのカメラ</string>
-    <string name="onboard_method_app">Wi-FiかBluetoothがあれば、ほぼどのカメラでも使えます。アプリがスマホで写真を受け取り、Bromideがそれを1枚ずつ現像します。</string>
+    <string name="onboard_method_app">Wi-FiかBluetoothのあるカメラならほぼ対応。</string>
     <string name="onboard_method_ftp_title">Bromideへ直接（FTP）</string>
     <string name="onboard_tag_fastest">最速 · RAW</string>
     <!-- %1$s: camera models, "a7 IV, a7S III, a1" -->
-    <string name="onboard_method_ftp_examples">アプリを介さず、RAWファイルも届きます。%1$sなど、FTPアップロードに対応したカメラのみ。</string>
-    <string name="onboard_method_ftp_few">アプリを介さず、RAWファイルも届きます。FTPアップロードに対応したカメラのみで、%1$sの対応機種はわずかです。</string>
+    <string name="onboard_method_ftp_examples">アプリ不要、RAWも転送。FTP送信のあるカメラのみ（%1$sなど）。</string>
+    <string name="onboard_method_ftp_few">アプリ不要、RAWも転送。FTP送信のある%1$sのモデルは少数です。</string>
     <string name="onboard_tag_no_wifi">Wi-Fiなし</string>
-    <string name="onboard_method_card">撮影後、USB-Cカードリーダーでカードをこのスマホにつなぎます。フルサイズで、RAWにも対応。</string>
-    <string name="onboard_method_not_sure">わからない場合は、カメラのネットワークメニューに「FTP」があるか確認してください。なければアプリを使いましょう。</string>
+    <string name="onboard_method_card">撮影後にUSB-Cカードリーダーで。RAWにも対応。</string>
+    <string name="onboard_method_not_sure">迷ったら、カメラのネットワークメニューに「FTP」があるか確認してください。</string>
     <string name="onboard_hotspot_title">テザリングをオンにする</string>
-    <string name="onboard_hotspot_text">カメラはスマホのテザリングに接続します。インターネット接続は不要です。</string>
     <string name="onboard_open_hotspot">テザリング設定を開く</string>
-    <string name="onboard_hotspot_tip">ヒント：テザリングのネットワーク名とパスワードはシンプルにしておきましょう。カメラで一度入力します。</string>
     <string name="onboard_hotspot_on">テザリングがオンです</string>
     <string name="onboard_join_title">カメラを接続する</string>
-    <string name="onboard_join_text">カメラで、ほかのWi-Fiネットワークと同じようにスマホのテザリングに接続します。</string>
-    <string name="onboard_join_generic">カメラのネットワークまたはWi-Fiのメニューを探してください。カメラによっては、次の手順のFTP設定の中でネットワークを選びます。</string>
-    <string name="onboard_join_pick">テザリングのネットワーク名を選び、パスワードを入力します。</string>
+    <string name="onboard_join_generic">カメラのネットワークまたはWi-Fiメニューで。機種によっては次のFTP設定で選びます。</string>
+    <string name="onboard_join_pick">テザリングのネットワークを選び、パスワードを入力します。</string>
     <string name="onboard_ftp_title">写真の送り先をカメラに設定する</string>
-    <string name="onboard_menu_vary">メニュー名は機種によって少し異なります。</string>
     <string name="onboard_ftp_generic">カメラのネットワークメニューで、FTPサーバーを追加します（「FTP転送」や「FTPアップロード」という名前の場合もあります）。</string>
     <string name="onboard_ftp_enter">次の値を入力します：</string>
     <string name="onboard_ftp_host">ホスト名 / サーバーアドレス</string>
@@ -413,26 +378,21 @@
     <string name="onboard_ftp_secure">セキュアプロトコル（FTPS/SFTP）：オフ</string>
     <!-- %1$s is the FTP user name, "film" -->
     <string name="onboard_ftp_user">ユーザー：%1$s   ·   パスワード：何でも可（例：film）</string>
-    <string name="onboard_ftp_raw">RAW+JPEGで撮影していますか？ 最高画質にするには両方を送ってください。まずJPEGが表示され、あとからRAW版に置き換わります。JPEGだけを送っても使え、そのほうが速く仕上がります。</string>
+    <string name="onboard_ftp_raw">RAW+JPEGなら両方送信を。RAWが届くとJPEGを置き換えます。</string>
     <string name="onboard_waiting_connect">カメラの接続を待っています…</string>
     <string name="onboard_starting">Bromideを起動しています…</string>
     <string name="onboard_access_title">写真の保存先をBromideに教える</string>
-    <string name="onboard_access_text">%1$sは受け取った写真をこのスマホのフォルダに保存します。多くの場合、DCIMかPicturesの中にあるアプリ名のフォルダです。そのフォルダを選んでください。Bromideが見るのはその中だけで、ほかの写真は見ません。</string>
-    <string name="onboard_access_text_other">カメラのアプリは受け取った写真をこのスマホのフォルダに保存します。多くの場合、DCIMかPicturesの中にあるアプリ名のフォルダです。そのフォルダを選んでください。Bromideが見るのはその中だけで、ほかの写真は見ません。</string>
+    <string name="onboard_access_text">%1$sが写真を保存するフォルダを選んでください（多くはDCIMかPictures内）。</string>
+    <string name="onboard_access_text_other">カメラのアプリが写真を保存するフォルダを選んでください（多くはDCIMかPictures内）。</string>
     <!-- %1$s is a brand, "Sony" -->
-    <string name="onboard_access_only">取り込むのは%1$sのカメラで撮った写真だけです。スマホで撮った写真やスクリーンショットには触れず、元の写真もアプリが保存した場所に残ります。</string>
-    <string name="onboard_access_only_other">取り込むのはカメラで撮った写真だけです。スマホで撮った写真やスクリーンショットには触れず、元の写真もアプリが保存した場所に残ります。</string>
     <string name="onboard_pair_title">カメラを%1$sとペアリング</string>
     <string name="onboard_pair_title_other">カメラをアプリとペアリング</string>
-    <string name="onboard_pair_install">%1$sをインストールし、カメラをペアリングしてください。手順はアプリが案内します。</string>
-    <string name="onboard_pair_install_other">カメラメーカーのアプリをインストールし、カメラをペアリングしてください。手順はアプリが案内します。</string>
+    <string name="onboard_pair_install">%1$sをインストールし、カメラをペアリングします。</string>
+    <string name="onboard_pair_install_other">カメラメーカーのアプリをインストールし、カメラをペアリングします。</string>
     <string name="onboard_find_app">Google Playで%1$sを探す</string>
-    <string name="onboard_pair_size">アプリで選べる最大の写真サイズを選んでください。小さいコピー（多くは約200万画素）でも使えますが、現像すると甘く見えます。</string>
-    <string name="onboard_pair_keep">Bromideは起動したままにしてください（通知が表示されます）。カメラアプリはバックグラウンドのままで大丈夫です。</string>
+    <string name="onboard_pair_size">アプリで選べる最大の写真サイズを選びます。</string>
     <string name="onboard_card_title">カードから現像</string>
-    <string name="onboard_card_text">撮影後、このスマホにつないだUSB-Cカードリーダーにカードを挿し、Bromideの設定で「メモリーカードから現像」を開きます。</string>
-    <string name="onboard_card_text2">Bromideは選んだフィルムで、すべての写真をフルサイズで現像します（RAWも対応）。</string>
-    <string name="onboard_card_later">あとでカメラがWi-Fiに対応したら（またはWi-Fi対応のカメラを手に入れたら）、設定 → マイカメラで追加してください。</string>
+    <string name="onboard_card_text">撮影後、USB-Cカードリーダーでカードを接続し、「カードから現像」を開きます。</string>
     <string name="onboard_it_works">成功です！</string>
     <string name="onboard_take_photo">写真を撮る</string>
     <string name="onboard_developed_as">%1$sで現像しました。</string>
@@ -440,11 +400,7 @@
     <!-- %1$s: film codes, "portra400, portra160, portra800, gold200" -->
     <string name="onboard_tip_ftp_film">ヒント：カメラからフィルムを切り替えるには、フィルムごとにFTPサーバーを追加し、ユーザー名にフィルムのコードを使います（%1$s…）。</string>
     <string name="onboard_from_now_app">これからは、Bromideを開いて撮影し、アプリに写真を送らせるだけです。</string>
-    <string name="onboard_tip_camera_film">ヒント：設定 → マイカメラで、カメラごとに別のフィルムを設定できます。</string>
-    <string name="onboard_press_shutter">シャッターを押してください。数秒後に写真がここに届きます。</string>
-    <string name="onboard_send_from_app">写真を撮るか、アプリから送信してください。アプリがスマホに保存すると、Bromideがここで現像します。</string>
-    <string name="onboard_nothing_yet">まだ届きませんか？ アプリのギャラリーを開いて、写真がスマホに届いているか確認してください。Bromideが取り込むのは、ここでカメラを追加したあとに%1$sのカメラで撮った写真です。</string>
-    <string name="onboard_nothing_yet_other">まだ届きませんか？ アプリのギャラリーを開いて、写真がスマホに届いているか確認してください。Bromideが取り込むのは、ここでカメラを追加したあとにそのカメラで撮った写真です。</string>
+    <string name="onboard_nothing_yet">届かない場合は、アプリのギャラリーに写真が届いているか確認してください。</string>
     <string name="skip">スキップ</string>
 
     <string name="roll_title">無料フィルム</string>
@@ -496,13 +452,11 @@
         <item quantity="other">%1$d枚の写真が、ロック解除後の現像を待っています。</item>
     </plurals>
     <string name="settings_discard_latent">現像待ちの写真を削除</string>
-    <string name="onboard_folder_hint">どれかわからない場合はDCIMを選んでください。その中のフォルダも確認します。</string>
+    <string name="onboard_folder_hint">わからない場合はDCIMを選択。</string>
     <string name="onboard_folder_ok">Bromideが新しい写真を探すフォルダ：</string>
     <string name="onboard_add_folder">フォルダを追加</string>
     <string name="onboard_choose_folder">フォルダを選択</string>
-    <string name="home_will_ask_folder">カメラアプリが写真を保存するフォルダをBromideが尋ねます。</string>
-    <string name="home_no_folder">カメラアプリの保存先がわかりません</string>
-    <string name="home_no_folder_text">そのフォルダを一度選んでください。Bromideはその中だけを見ます。</string>
+    <string name="home_no_folder">カメラアプリのフォルダが未設定</string>
     <string name="choose">選択</string>
     <string name="settings_app_folders">カメラアプリのフォルダ</string>
     <string name="settings_add_folder">フォルダを追加</string>

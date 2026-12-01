@@ -285,10 +285,6 @@ private fun ConnectionCard(
         Column(if (compact) Modifier.clickable { nav(Route.Cameras) }.padding(horizontal = 16.dp, vertical = 12.dp) else Modifier.padding(20.dp)) {
             when {
                 live.isEmpty() -> {
-                    Text(stringResource(R.string.home_card_title), style = MaterialTheme.typography.titleLarge)
-                    VSpace(6.dp)
-                    Text(stringResource(R.string.home_card_text), color = FB.Muted)
-                    VSpace(16.dp)
                     Button(shape = ButtonShape, colors = inkButton(), onClick = { nav(Route.FromCard) }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                         Text(stringResource(R.string.develop_from_card))
                     }
@@ -302,11 +298,6 @@ private fun ConnectionCard(
                         Spacer(Modifier.width(10.dp))
                         Text(stringResource(R.string.hotspot_off), style = MaterialTheme.typography.titleLarge)
                     }
-                    VSpace(6.dp)
-                    Text(
-                        stringResource(if (status.running) R.string.home_hotspot_text_running else R.string.home_hotspot_text),
-                        color = FB.Paper.copy(alpha = 0.8f)
-                    )
                     VSpace(16.dp)
                     Button(
                         shape = ButtonShape,
@@ -321,16 +312,11 @@ private fun ConnectionCard(
                     StatusLine(
                         dot = FB.Muted, pulsing = false,
                         title = stringResource(R.string.home_ready),
-                        lines = listOf(stringResource(R.string.home_tap_start)) + cameraLines(live, stock),
+                        lines = cameraLines(live, stock),
                     ) {
                         Button(shape = ButtonShape, colors = inkButton(), onClick = onStart, contentPadding = PaddingValues(horizontal = 22.dp)) {
                             Text(stringResource(R.string.start))
                         }
-                    }
-                    if (needsFolder) {
-                        VSpace(8.dp)
-                        Text(stringResource(R.string.home_will_ask_folder),
-                             color = FB.Muted, style = MaterialTheme.typography.bodySmall)
                     }
                     status.error?.let { VSpace(8.dp); Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
                 }
@@ -345,13 +331,12 @@ private fun ConnectionCard(
                             status.cameraSeen -> stringResource(R.string.home_connected)
                             else -> stringResource(R.string.home_waiting)
                         },
-                        lines = listOf(
+                        lines = listOfNotNull(
                             when {
                                 status.developed > 0 -> stringResource(R.string.home_developed_session, status.developed) +
                                     if (status.queued > 0) " · " + stringResource(R.string.home_in_queue, status.queued) else ""
-                                status.cameraSeen -> stringResource(R.string.home_take_picture)
-                                hasFtp && current != null -> stringResource(R.string.home_camera_host, current, status.port)
-                                else -> stringResource(R.string.home_take_picture_app)
+                                !status.cameraSeen && hasFtp && current != null -> stringResource(R.string.home_camera_host, current, status.port)
+                                else -> null
                             }
                         ) + cameraLines(live, stock),
                     ) {
@@ -362,7 +347,7 @@ private fun ConnectionCard(
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth().clip(CircleShape), color = FB.Accent, trackColor = FB.SurfaceHigh)
                     }
                     if (hasFtp && hotspotOff) {
-                        Notice(stringResource(R.string.hotspot_off), stringResource(R.string.home_hotspot_notice)) {
+                        Notice(stringResource(R.string.hotspot_off)) {
                             TextButton(onClick = { openHotspotSettings(context) }) { Text(stringResource(R.string.turn_on), color = FB.Accent) }
                         }
                     }
@@ -372,7 +357,7 @@ private fun ConnectionCard(
                         }
                     }
                     if (needsFolder) {
-                        Notice(stringResource(R.string.home_no_folder), stringResource(R.string.home_no_folder_text)) {
+                        Notice(stringResource(R.string.home_no_folder)) {
                             TextButton(onClick = onPickFolder) { Text(stringResource(R.string.choose), color = FB.Accent) }
                         }
                     }
@@ -416,7 +401,7 @@ private fun cameraLines(cameras: List<Camera>, stock: Stock): List<String> {
 }
 
 @Composable
-private fun Notice(title: String, text: String, action: @Composable () -> Unit) {
+private fun Notice(title: String, text: String? = null, action: @Composable () -> Unit) {
     VSpace(12.dp)
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(FB.AccentDark).padding(12.dp),
@@ -426,7 +411,7 @@ private fun Notice(title: String, text: String, action: @Composable () -> Unit) 
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = FB.Paper.copy(alpha = 0.85f))
+            text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = FB.Paper.copy(alpha = 0.85f)) }
         }
         action()
     }
