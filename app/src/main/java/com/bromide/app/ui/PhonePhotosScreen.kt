@@ -52,6 +52,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,8 +80,16 @@ fun PhonePhotosScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val batch by lab.batch.collectAsStateWithLifecycle()
     // The system photo picker: no permission needed, the person picks exactly what Bromide sees.
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { lab.pick(it) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris ->
+        // Nothing picked and nothing to show: back where you came from.
+        if (uris.isEmpty() && lab.photos.isEmpty()) onBack() else lab.pick(uris)
+    }
     val pick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    // Straight to the photos: no screen to tap through first.
+    var opened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!opened && lab.photos.isEmpty()) { opened = true; pick() }
+    }
     // Developing runs in the background with a progress notification: ask to show it, then go either way.
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { lab.develop() }
     val develop = {

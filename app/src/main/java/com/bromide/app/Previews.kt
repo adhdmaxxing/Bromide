@@ -10,6 +10,7 @@ import android.util.LruCache
 import com.bromide.engine.FilmEngine
 import com.bromide.engine.Stock
 import java.io.File
+import java.security.MessageDigest
 import java.nio.ByteBuffer
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -31,6 +32,44 @@ object Previews {
     }
 
     fun lastPhotoFile(context: Context) = File(context.filesDir, "preview_last.jpg")
+
+    /**
+     * Builds the film grain (made once, shared by every preview) and warms the engine up, so the
+     * first film cards don't wait for it. Also trims the saved previews. Blocking.
+     */
+    fun warmUp(context: Context) {
+        try {
+            val stock = Stock.defaultStock()
+            val n = 64
+            val params = Look().toParams().apply { seed = 7; threads = 1; filmScale = PREVIEW_FILM_EDGE / n }
+            FilmEngine.develop(IntArray(n * n), n, n, stock, LutStore.get(context, stock), params, null)
+            val files = diskDir(context).listFiles()?.sortedByDescending { it.lastModified() } ?: return
+            files.drop(DISK_KEEP).forEach { it.delete() }
+        } catch (e: Exception) {
+            Log.w(TAG, "warm-up", e)
+        }
+    }
+
+    private fun diskDir(context: Context) = File(context.cacheDir, "previews").apply { mkdirs() }
+
+    /** Where a film card's preview is saved, so it shows at once next time. Null for big previews. */
+    private fun diskFile(context: Context, key: String, which: PreviewSource, longEdge: Int): File? {
+        if (longEdge > DISK_MAX_EDGE) return null
+        // The app version (engine and LUTs may change) and, for your last photo, which photo it is.
+        val id = "${BuildConfig.VERSION_CODE}|$key|" + if (which == PreviewSource.LastPhoto) lastPhotoFile(context).lastModified() else ""
+        val hash = MessageDigest.getInstance("SHA-1").digest(id.toByteArray()).joinToString("") { "%02x".format(it) }
+        return File(diskDir(context), "$hash.jpg")
+    }
+
+    private fun save(file: File, bitmap: Bitmap) {
+        try {
+            val tmp = File(file.path + ".tmp")
+            tmp.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+            tmp.renameTo(file)
+        } catch (e: Exception) {
+            Log.w(TAG, "can't save preview", e)
+        }
+    }
 
     fun hasLastPhoto(context: Context) = lastPhotoFile(context).exists()
 
@@ -87,8 +126,12 @@ object Previews {
         val actual = if (which == PreviewSource.LastPhoto && !hasLastPhoto(context)) PreviewSource.Portrait else which
         val key = "${stock.id}|${look.encode()}|${actual.name}|$longEdge|$version"
         cache.get(key)?.let { return it }
+        val disk = diskFile(context, key, actual, longEdge)
+        if (disk != null && disk.exists()) {
+            BitmapFactory.decodeFile(disk.path)?.let { cache.put(key, it); return it }
+        }
         val src = source(context, actual, longEdge) ?: return null
-        return develop(context, key, src, stock, look)
+        return develop(context, key, src, stock, look)?.also { bmp -> disk?.let { save(it, bmp) } }
     }
 
     /** A film's look on a photo from the phone's library. Blocking. */
@@ -150,7 +193,12 @@ object Previews {
             filmScale = PREVIEW_FILM_EDGE / max(src.w, src.h).toFloat()
         }
         return try {
-            FilmEngine.develop(px, src.w, src.h, stock, LutStore.get(context, stock), params, null)
+            val t0 = System.nanoTime()
+            val lut = LutStore.get(context, stock)
+            val t1 = System.nanoTime()
+            FilmEngine.develop(px, src.w, src.h, stock, lut, params, null)
+            val t2 = System.nanoTime()
+            if (BuildConfig.DEBUG) Log.d(TAG, "${stock.id} ${src.w}x${src.h}: lut ${(t1 - t0) / 1_000_000} ms, develop ${(t2 - t1) / 1_000_000} ms")
             Bitmap.createBitmap(px, src.w, src.h, Bitmap.Config.ARGB_8888).also { cache.put(key, it) }
         } catch (e: Exception) {
             Log.w(TAG, "can't render ${stock.id} (${src.w}x${src.h})", e)
@@ -159,4 +207,7 @@ object Previews {
     }
 
     private const val TAG = "BromidePreview"
+    /** Film cards (360 px) are saved to disk; the big previews, redone at every slider move, aren't. */
+    private const val DISK_MAX_EDGE = 480
+    private const val DISK_KEEP = 400
 }

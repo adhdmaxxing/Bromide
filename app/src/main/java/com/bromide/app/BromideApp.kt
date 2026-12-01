@@ -23,6 +23,8 @@ class BromideApp : Application() {
                 description = getString(R.string.channel_service_desc)
             }
         )
+        // Film cards show sooner: the grain is built before the first one needs it.
+        Thread({ Previews.warmUp(this) }, "bromide-warmup").apply { priority = Thread.MIN_PRIORITY }.start()
         nm.createNotificationChannel(
             NotificationChannel(PHONE_CHANNEL_ID, getString(R.string.channel_phone), NotificationManager.IMPORTANCE_LOW).apply {
                 description = getString(R.string.channel_phone_desc)
@@ -36,17 +38,22 @@ class BromideApp : Application() {
     }
 }
 
-/** Loads baked film LUTs from the app's assets, keeping a few in memory. */
+/** Loads baked film LUTs from the app's assets, keeping the last few in memory (about 3 MB each). */
 object LutStore {
-    private val cache = object : LinkedHashMap<String, Lut>(4, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Lut>?): Boolean = size > 3
+    private val cache = object : LinkedHashMap<String, Lut>(8, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Lut>?): Boolean = size > 8
     }
+    /** One lock per film: film cards load different films at the same time. */
+    private val locks = HashMap<String, Any>()
 
-    @Synchronized
     fun get(context: Context, stock: Stock): Lut {
-        cache[stock.lut]?.let { return it }
-        val lut = context.assets.open("luts/${stock.lut}.lut").buffered(1 shl 16).use { Lut.read(it) }
-        cache[stock.lut] = lut
-        return lut
+        synchronized(cache) { cache[stock.lut]?.let { return it } }
+        val lock = synchronized(locks) { locks.getOrPut(stock.lut) { Any() } }
+        synchronized(lock) {
+            synchronized(cache) { cache[stock.lut]?.let { return it } }
+            val lut = context.assets.open("luts/${stock.lut}.lut").buffered(1 shl 16).use { Lut.read(it) }
+            synchronized(cache) { cache[stock.lut] = lut }
+            return lut
+        }
     }
 }
