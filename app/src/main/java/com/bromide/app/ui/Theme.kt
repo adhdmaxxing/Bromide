@@ -1,6 +1,13 @@
 package com.bromide.app.ui
 
 import android.app.Activity
+import android.graphics.Bitmap
+import android.graphics.BitmapShader
+import android.graphics.Matrix
+import android.graphics.Shader
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.padding
@@ -235,6 +242,31 @@ fun BromideTheme(content: @Composable () -> Unit) {
     }
     MaterialTheme(colorScheme = scheme(palette), typography = type, shapes = shapes, content = content)
 }
+
+/** Film grain: a tile of soft noise, made once and repeated. */
+private val grainShader: BitmapShader by lazy {
+    val n = 256
+    val rnd = java.util.Random(7)
+    val px = IntArray(n * n) {
+        val v = ((rnd.nextGaussian() * 0.22 + 0.5).coerceIn(0.0, 1.0) * 255).toInt()
+        (0xFF shl 24) or (v shl 16) or (v shl 8) or v
+    }
+    BitmapShader(Bitmap.createBitmap(px, n, n, Bitmap.Config.ARGB_8888), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
+}
+
+/**
+ * A light film grain over the app's background. Overlay-blended, so it adds texture without
+ * lightening or darkening; cards and photos are drawn over it and stay clean.
+ */
+fun Modifier.filmGrain(): Modifier = drawBehind {
+    // Grains about half a dp across. A whole-pixel scale: a fractional one shows a moiré pattern.
+    val scale = kotlin.math.max(1, kotlin.math.round(density * 0.6f).toInt()).toFloat()
+    grainShader.setLocalMatrix(Matrix().apply { setScale(scale, scale) })
+    drawRect(ShaderBrush(grainShader), alpha = if (FB.Dark) GRAIN_NIGHT else GRAIN_PRINT, blendMode = BlendMode.Overlay)
+}
+
+private const val GRAIN_NIGHT = 0.7f
+private const val GRAIN_PRINT = 0.45f
 
 /** Buttons: rounded at night, pill-shaped prints-side. */
 val ButtonShape: Shape

@@ -123,9 +123,7 @@
     <string name="preview_still">Nature morte</string>
     <string name="preview_last_photo">Votre dernière photo</string>
     <string name="source_auto">RAW si disponible (idéal)</string>
-    <string name="source_auto_desc">En RAW+JPEG, le JPEG s’affiche d’abord, puis la version RAW le remplace. Fonctionne aussi avec les appareils qui ne font que du JPEG.</string>
     <string name="source_jpeg">JPEG uniquement (plus rapide)</string>
-    <string name="source_jpeg_desc">Ignore les fichiers RAW. Transferts plus légers et résultats plus rapides, mais moins de détails dans les hautes lumières et les ombres.</string>
     <string name="size_full">Pleine taille</string>
     <string name="size_half">Demi-taille</string>
     <string name="size_2048">2048 px</string>
@@ -220,22 +218,17 @@
     <string name="settings_camera">Appareil</string>
     <string name="settings_my_cameras">Mes appareils (%1$d)</string>
     <string name="settings_autostart">Démarrer automatiquement</string>
-    <string name="settings_autostart_desc">À l’ouverture de Bromide (les appareils FTP ont aussi besoin du point d’accès activé)</string>
-    <string name="settings_per_film">Grain, halation, couleur et exposition se règlent film par film : touchez Régler le film, en bas de l’écran d’accueil.</string>
     <string name="settings_camera_files">Fichiers de l’appareil</string>
     <string name="settings_from_card">Développer depuis une carte mémoire…</string>
     <string name="settings_saved">Photos enregistrées</string>
-    <string name="settings_size">Taille sur le téléphone</string>
-    <string name="settings_size_desc">Vos originaux restent sur la carte de l’appareil. Chaque photo garde sa recette : une version pleine taille peut être recréée plus tard depuis la carte.</string>
     <string name="settings_ftp">Connexion FTP</string>
     <string name="settings_password">Exiger un mot de passe</string>
-    <string name="settings_password_desc">Désactivé : l’appareil peut envoyer n’importe quel mot de passe (sans risque sur votre propre point d’accès)</string>
     <string name="settings_ftp_password">Mot de passe FTP</string>
     <string name="settings_port">Port</string>
-    <string name="settings_ftp_apply">Les changements de connexion s’appliquent la prochaine fois que Bromide commence à recevoir.</string>
+    <string name="settings_ftp_apply">S’applique au prochain démarrage de la réception.</string>
     <string name="settings_about">À propos</string>
     <string name="settings_credits">Modélisation des films couleur par spektrafilm, d’Andrea Volpato : des simulations spectrales de vraies pellicules, construites à partir des fiches techniques des fabricants (LUT de films sous CC BY-SA 4.0). Les films noir et blanc utilisent le modèle propre à Bromide. Décodage RAW par LibRaw (CDDL-1.0). Images d’exemple : NASA et SpaceX (domaine public), Rachel Michetti (CC0). Police : TeX Gyre Heros (GUST Font License). Les noms de films sont des marques de leurs propriétaires ; Bromide n’est affilié à aucun d’eux.</string>
-    <string name="settings_gpl">Bromide est un logiciel libre sous licence GNU GPL v3 : vous pouvez lire, modifier et partager son code source. Il n’a ni publicité, ni compte, ni statistiques d’usage, et vos photos ne quittent jamais votre téléphone.</string>
+    <string name="settings_gpl">Logiciel libre, GNU GPL v3.</string>
     <string name="source_code">Code source</string>
     <string name="privacy">Confidentialité</string>
     <!-- One film and its settings -->
@@ -527,9 +520,8 @@
         <item quantity="other">%d photos en attente développées</item>
     </plurals>
     <string name="settings_unlock">Déblocage</string>
-    <string name="settings_unlocked">Débloqué. Merci de soutenir Bromide !</string>
-    <string name="settings_founder">Utilisateur de la première heure : Bromide est gratuit pour vous, pour toujours. Merci de l\'avoir essayé en premier !</string>
-    <string name="settings_founder_support">Rien à payer. Si vous voulez quand même soutenir Bromide, vous pouvez acheter le déblocage.</string>
+    <string name="settings_unlocked">Débloqué. Merci !</string>
+    <string name="settings_founder">Premier utilisateur : gratuit pour toujours.</string>
     <string name="settings_support">Soutenir Bromide</string>
     <string name="settings_support_price">Soutenir Bromide · %1$s</string>
     <string name="settings_restore">Restaurer l’achat</string>
@@ -549,7 +541,6 @@
     <string name="home_no_folder_text">Montrez-lui ce dossier une fois. Il ne regarde que là.</string>
     <string name="choose">Choisir</string>
     <string name="settings_app_folders">Dossiers des applications d’appareil</string>
-    <string name="settings_app_folders_desc">Là où les applications de vos appareils enregistrent les photos. Bromide ne cherche les nouvelles photos que dans ces dossiers.</string>
     <string name="settings_add_folder">Ajouter un dossier</string>
     <string name="settings_theme">Thème</string>
     <string name="theme_system">Système</string>

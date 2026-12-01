@@ -118,9 +118,7 @@
     <string name="preview_still">静物</string>
     <string name="preview_last_photo">直近の写真</string>
     <string name="source_auto">RAWがあればRAW（最高画質）</string>
-    <string name="source_auto_desc">RAW+JPEGの場合は、まずJPEGが表示され、あとからRAW版に置き換わります。JPEGのみのカメラでも使えます。</string>
     <string name="source_jpeg">JPEGのみ（高速）</string>
-    <string name="source_jpeg_desc">RAWファイルは無視します。転送量が少なく仕上がりも速いですが、ハイライトとシャドウの階調は減ります。</string>
     <string name="size_full">フルサイズ</string>
     <string name="size_half">ハーフサイズ</string>
     <string name="size_2048">2048 px</string>
@@ -211,22 +209,17 @@
     <string name="settings_camera">カメラ</string>
     <string name="settings_my_cameras">マイカメラ（%1$d）</string>
     <string name="settings_autostart">自動で開始</string>
-    <string name="settings_autostart_desc">Bromideを開いたときに開始します（FTPカメラはテザリングのオンも必要です）</string>
-    <string name="settings_per_film">粒子、ハレーション、色、露出はフィルムごとに設定します。ホーム画面の下にある「フィルムを調整」をタップしてください。</string>
     <string name="settings_camera_files">カメラのファイル</string>
     <string name="settings_from_card">メモリーカードから現像…</string>
     <string name="settings_saved">保存する写真</string>
-    <string name="settings_size">スマホに保存するサイズ</string>
-    <string name="settings_size_desc">元データはカメラのカードに残ります。写真ごとにレシピが記録されるので、あとでカードからフルサイズ版を作り直せます。</string>
     <string name="settings_ftp">FTP接続</string>
     <string name="settings_password">パスワードを要求</string>
-    <string name="settings_password_desc">オフ：カメラはどんなパスワードでも送信できます（自分のテザリングなら問題ありません）</string>
     <string name="settings_ftp_password">FTPパスワード</string>
     <string name="settings_port">ポート</string>
-    <string name="settings_ftp_apply">接続の変更は、次にBromideが受信を開始したときに反映されます。</string>
+    <string name="settings_ftp_apply">次に受信を開始したときに反映されます。</string>
     <string name="settings_about">このアプリについて</string>
     <string name="settings_credits">カラーフィルムのモデリングには、Andrea Volpatoによるspektrafilmを使用しています。メーカーのデータシートをもとに実在のフィルムを再現したスペクトルシミュレーションです（フィルムLUTはCC BY-SA 4.0）。モノクロフィルムはBromide独自のモデルです。RAWデコードはLibRaw（CDDL-1.0）。サンプル画像：NASA、SpaceX（パブリックドメイン）、Rachel Michetti（CC0）。書体：TeX Gyre Heros（GUST Font License）。フィルム名は各所有者の商標です。Bromideはこれらの企業と提携していません。</string>
-    <string name="settings_gpl">BromideはGNU GPL v3のフリーソフトウェアです。ソースコードを読み、改変し、共有できます。広告もアカウントも分析もなく、写真がスマホの外に出ることはありません。</string>
+    <string name="settings_gpl">フリーソフトウェア（GNU GPL v3）</string>
     <string name="source_code">ソースコード</string>
     <string name="privacy">プライバシー</string>
     <!-- One film and its settings -->
@@ -493,9 +486,8 @@
         <item quantity="other">現像待ちの写真を%d枚現像しました</item>
     </plurals>
     <string name="settings_unlock">ロック解除</string>
-    <string name="settings_unlocked">ロック解除済み。Bromideを応援していただき、ありがとうございます！</string>
-    <string name="settings_founder">アーリーユーザー特典：Bromideはずっと無料です。いち早く使っていただき、ありがとうございます！</string>
-    <string name="settings_founder_support">お支払いは不要です。それでもBromideを応援したい方は、ロック解除を購入できます。</string>
+    <string name="settings_unlocked">アンロック済み。ありがとうございます！</string>
+    <string name="settings_founder">アーリーユーザー：ずっと無料です。</string>
     <string name="settings_support">Bromideを応援する</string>
     <string name="settings_support_price">Bromideを応援する · %1$s</string>
     <string name="settings_restore">購入を復元</string>
@@ -513,7 +505,6 @@
     <string name="home_no_folder_text">そのフォルダを一度選んでください。Bromideはその中だけを見ます。</string>
     <string name="choose">選択</string>
     <string name="settings_app_folders">カメラアプリのフォルダ</string>
-    <string name="settings_app_folders_desc">カメラアプリが写真を保存する場所です。Bromideはこれらのフォルダの中だけで新しい写真を探します。</string>
     <string name="settings_add_folder">フォルダを追加</string>
     <string name="settings_theme">テーマ</string>
     <string name="theme_system">システム</string>

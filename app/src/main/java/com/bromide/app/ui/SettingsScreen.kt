@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -70,11 +71,9 @@ fun SettingsScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
         Group(stringResource(R.string.settings_camera)) {
             TextButton(onClick = { nav(Route.Cameras) }) { Text(stringResource(R.string.settings_my_cameras, app.cameras.size)) }
             TextButton(onClick = { nav(Route.Onboarding()) }) { Text(stringResource(R.string.add_camera)) }
-            ToggleRow(stringResource(R.string.settings_autostart), stringResource(R.string.settings_autostart_desc), autoStart) {
+            ToggleRow(stringResource(R.string.settings_autostart), autoStart) {
                 autoStart = it; settings.autoStart = it
             }
-            Text(stringResource(R.string.settings_per_film),
-                 color = FB.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
         }
 
         // Cameras linked through their maker's app: the folders Bromide looks in.
@@ -85,8 +84,6 @@ fun SettingsScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
         }
         if (folders.isNotEmpty() || app.cameras.any { it.link == Link.App }) {
             Group(stringResource(R.string.settings_app_folders)) {
-                Text(stringResource(R.string.settings_app_folders_desc),
-                     color = FB.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 4.dp))
                 WatchFolderList(folders) { f ->
                     PhotoWatcher.removeFolder(context, settings, f)
                     folders = PhotoWatcher.folders(context, settings)
@@ -98,30 +95,22 @@ fun SettingsScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
         Group(stringResource(R.string.settings_camera_files)) {
             com.bromide.app.SourceMode.entries.forEach { m ->
                 Row(
-                    Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                    verticalAlignment = Alignment.Top
+                    Modifier.fillMaxWidth().clickable { mode = m; settings.sourceMode = m },
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     androidx.compose.material3.RadioButton(selected = mode == m, onClick = { mode = m; settings.sourceMode = m })
-                    Column(Modifier.weight(1f).padding(top = 10.dp)) {
-                        Text(stringResource(m.title), style = MaterialTheme.typography.bodyLarge)
-                        Text(stringResource(m.subtitle), style = MaterialTheme.typography.bodyMedium, color = FB.Muted)
-                    }
+                    Text(stringResource(m.title), style = MaterialTheme.typography.bodyLarge)
                 }
             }
             TextButton(onClick = { nav(Route.FromCard) }) { Text(stringResource(R.string.settings_from_card)) }
         }
 
         Group(stringResource(R.string.settings_saved)) {
-            Text(stringResource(R.string.settings_size), style = MaterialTheme.typography.bodyLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(2048 to R.string.size_2048, 3000 to R.string.size_3000, 0 to R.string.size_full_short).forEach { (v, label) ->
                     FilterChip(selected = size == v, onClick = { size = v; settings.outputSize = v }, label = { Text(stringResource(label)) })
                 }
             }
-            Text(
-                stringResource(R.string.settings_size_desc),
-                color = FB.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp)
-            )
         }
 
         Group(stringResource(R.string.settings_theme)) {
@@ -134,7 +123,7 @@ fun SettingsScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
         }
 
         Group(stringResource(R.string.settings_ftp)) {
-            ToggleRow(stringResource(R.string.settings_password), stringResource(R.string.settings_password_desc), requirePassword) {
+            ToggleRow(stringResource(R.string.settings_password), requirePassword) {
                 requirePassword = it; settings.requirePassword = it
             }
             if (requirePassword) {
@@ -162,8 +151,6 @@ fun SettingsScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
             if (roll.founder && !roll.bought) {
                 // Early user: free for good. Buying the unlock is only a way to support Bromide.
                 Text(stringResource(R.string.settings_founder), style = MaterialTheme.typography.bodyLarge)
-                Text(stringResource(R.string.settings_founder_support), color = FB.Muted, style = MaterialTheme.typography.bodyMedium,
-                     modifier = Modifier.padding(top = 4.dp))
                 TextButton(onClick = rememberUnlock()) {
                     Text(roll.price?.let { stringResource(R.string.settings_support_price, it) } ?: stringResource(R.string.settings_support))
                 }
@@ -230,12 +217,9 @@ private fun Group(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ToggleRow(title: String, subtitle: String, value: Boolean, onChange: (Boolean) -> Unit) {
+private fun ToggleRow(title: String, value: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = FB.Muted)
-        }
+        Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         Switch(checked = value, onCheckedChange = onChange,
                colors = SwitchDefaults.colors(checkedTrackColor = FB.Fill, checkedThumbColor = FB.OnFill))
     }

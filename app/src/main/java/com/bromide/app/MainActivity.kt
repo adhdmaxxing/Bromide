@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.mutableStateListOf
@@ -13,6 +14,7 @@ import androidx.compose.ui.Modifier
 import com.bromide.app.ui.AppState
 import com.bromide.app.ui.CamerasScreen
 import com.bromide.app.ui.FB
+import com.bromide.app.ui.filmGrain
 import com.bromide.app.ui.BromideTheme
 import com.bromide.app.ui.FilmScreen
 import com.bromide.app.ui.FromCardScreen
@@ -34,6 +36,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             BromideTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = FB.Background) {
+                  Box(Modifier.fillMaxSize().filmGrain()) {
                     val app = remember { AppState(settings, applicationContext) }
                     val stack = remember {
                         mutableStateListOf<Route>(Route.Home).apply { if (!settings.setupDone) add(Route.Onboarding()) }
@@ -55,6 +58,7 @@ class MainActivity : ComponentActivity() {
                         Route.FromCard -> FromCardScreen(app, back)
                         Route.PhonePhotos -> PhonePhotosScreen(app, nav, back)
                     }
+                  }
                 }
             }
         }

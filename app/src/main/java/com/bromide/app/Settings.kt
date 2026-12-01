@@ -57,9 +57,9 @@ enum class PreviewSource(@StringRes val label: Int, val asset: String?) {
 }
 
 /** Which camera files to develop. */
-enum class SourceMode(@StringRes val title: Int, @StringRes val subtitle: Int) {
-    Auto(R.string.source_auto, R.string.source_auto_desc),
-    JpegOnly(R.string.source_jpeg, R.string.source_jpeg_desc),
+enum class SourceMode(@StringRes val title: Int) {
+    Auto(R.string.source_auto),
+    JpegOnly(R.string.source_jpeg),
 }
 
 enum class ThemeMode(@StringRes val label: Int) {

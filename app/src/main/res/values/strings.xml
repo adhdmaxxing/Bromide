@@ -108,9 +108,7 @@
     <string name="preview_still">Still life</string>
     <string name="preview_last_photo">Your last photo</string>
     <string name="source_auto">RAW when available (best)</string>
-    <string name="source_auto_desc">With RAW+JPEG, the JPEG shows up first, then the RAW version replaces it. Works with JPEG-only cameras too.</string>
     <string name="source_jpeg">JPEG only (faster)</string>
-    <string name="source_jpeg_desc">Ignores RAW files. Smaller transfers and quicker results, but less highlight and shadow detail.</string>
     <string name="size_full">Full size</string>
     <string name="size_half">Half size</string>
     <string name="size_2048">2048 px</string>
@@ -202,22 +200,17 @@
     <string name="settings_camera">Camera</string>
     <string name="settings_my_cameras">My cameras (%1$d)</string>
     <string name="settings_autostart">Start automatically</string>
-    <string name="settings_autostart_desc">When you open Bromide (FTP cameras also need the hotspot on)</string>
-    <string name="settings_per_film">Grain, halation, color and exposure are set per film: tap Adjust film at the bottom of the home screen.</string>
     <string name="settings_camera_files">Camera files</string>
     <string name="settings_from_card">Develop from a memory card…</string>
     <string name="settings_saved">Saved photos</string>
-    <string name="settings_size">Size on the phone</string>
-    <string name="settings_size_desc">Your originals stay on the camera card. Each photo stores its recipe, so a full-size version can be rebuilt later from the card.</string>
     <string name="settings_ftp">FTP connection</string>
     <string name="settings_password">Require a password</string>
-    <string name="settings_password_desc">Off: the camera can send any password (fine on your own hotspot)</string>
     <string name="settings_ftp_password">FTP password</string>
     <string name="settings_port">Port</string>
-    <string name="settings_ftp_apply">Connection changes apply the next time Bromide starts receiving.</string>
+    <string name="settings_ftp_apply">Applies the next time Bromide starts receiving.</string>
     <string name="settings_about">About</string>
     <string name="settings_credits">Color film modeling powered by spektrafilm by Andrea Volpato: spectral simulations of real film stocks built from manufacturer datasheets (film LUTs CC BY-SA 4.0). Black &amp; white films use Bromide\'s own model. RAW decoding by LibRaw (CDDL-1.0). Sample images: NASA and SpaceX (public domain), Rachel Michetti (CC0). Typeface: TeX Gyre Heros (GUST Font License). Film names are trademarks of their owners; Bromide isn\'t affiliated with them.</string>
-    <string name="settings_gpl">Bromide is free software under the GNU GPL v3: you can read, change and share its source code. It has no ads, no accounts and no analytics, and your photos never leave your phone.</string>
+    <string name="settings_gpl">Free software, GNU GPL v3.</string>
     <string name="source_code">Source code</string>
     <string name="privacy">Privacy</string>
     <!-- One film and its settings -->
@@ -499,9 +492,8 @@
         <item quantity="other">%d waiting photos developed</item>
     </plurals>
     <string name="settings_unlock">Unlock</string>
-    <string name="settings_unlocked">Unlocked. Thank you for supporting Bromide!</string>
-    <string name="settings_founder">Early user: Bromide is free for you, for good. Thank you for trying it first!</string>
-    <string name="settings_founder_support">Nothing to pay. If you\'d like to support Bromide anyway, you can buy the unlock.</string>
+    <string name="settings_unlocked">Unlocked. Thank you!</string>
+    <string name="settings_founder">Early user: free for good.</string>
     <string name="settings_support">Support Bromide</string>
     <!-- %1$s is the price from Google Play, e.g. 4,99 € -->
     <string name="settings_support_price">Support Bromide · %1$s</string>
@@ -522,7 +514,6 @@
     <string name="home_no_folder_text">Show it that folder once. It only looks in there.</string>
     <string name="choose">Choose</string>
     <string name="settings_app_folders">Camera app folders</string>
-    <string name="settings_app_folders_desc">Where your camera apps save photos. Bromide looks for new photos only in these folders.</string>
     <string name="settings_add_folder">Add a folder</string>
     <string name="settings_theme">Theme</string>
     <string name="theme_system">System</string>
