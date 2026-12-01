@@ -168,13 +168,16 @@ class Settings(context: Context) {
         cameras = if (list.any { it.id == camera.id }) list.map { if (it.id == camera.id) camera else it } else list + camera
     }
 
-    /** Newest gallery photo already looked at by the app watcher (MediaStore DATE_ADDED, seconds). */
-    var watchSince: Long
-        get() = prefs.getLong("watch_since", 0)
-        set(v) = prefs.edit().putLong("watch_since", v).apply()
+    /** Folders where your camera apps save photos, picked in Android's folder picker (tree URIs). */
+    var watchFolders: List<String>
+        get() = prefs.getString("watch_folders", "")!!.split('\n').filter { it.isNotBlank() }
+        set(v) = prefs.edit().putString("watch_folders", v.joinToString("\n")).apply()
 
-    /** Gallery ids the app watcher already handled, around [watchSince]. */
-    var watchSeen: List<Long>
-        get() = prefs.getString("watch_seen", "")!!.split(',').mapNotNull { it.toLongOrNull() }
-        set(v) = prefs.edit().putString("watch_seen", v.takeLast(300).joinToString(",")).apply()
+    /** Files the app watcher already handled (document id -> last modified, ms), within its catch-up window. */
+    var watchDone: Map<String, Long>
+        get() = prefs.getString("watch_done", "")!!.split('\n').mapNotNull { line ->
+            val tab = line.indexOf('\t')
+            if (tab < 0) null else line.substring(0, tab).toLongOrNull()?.let { line.substring(tab + 1) to it }
+        }.toMap()
+        set(v) = prefs.edit().putString("watch_done", v.entries.joinToString("\n") { "${it.value}\t${it.key}" }).apply()
 }

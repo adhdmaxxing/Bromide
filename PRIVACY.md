@@ -1,6 +1,6 @@
 # Bromide privacy policy
 
-*Last updated: November 2026*
+*Last updated: December 2026*
 
 Bromide develops your photos on your phone. It has no accounts, no ads, no
 analytics and no tracking, and it never sends your photos or any data about you
@@ -11,12 +11,13 @@ to anyone, including its developer.
 - **Photos your camera sends.** Over Wi-Fi (FTP), your camera uploads photos
   straight to Bromide on your phone. Nothing goes through the internet.
 - **Photos your camera maker's app saves** (if you set up a camera "through its
-  app"). With your permission to see your photos, Bromide looks at new photos as
-  they are added and only develops the ones whose camera make matches one of
-  your cameras. Your phone's own photos, screenshots and downloads are skipped.
-  With the "photo location" permission, Bromide keeps the GPS position your
-  camera's app added, so the developed photo has the same location as the
-  original. Deny it and developed photos have no location.
+  app"). You show Bromide the folder that app saves to, in Android's folder
+  picker; Bromide can read only that folder (and the folders inside it), never
+  the rest of your photos. It looks at new photos as they arrive there and only
+  develops the ones whose camera make matches one of your cameras. Your phone's
+  own photos and screenshots are skipped. The developed photo keeps the GPS
+  position your camera's app added, if any. You can remove a folder in
+  Bromide's settings at any time.
 - **Photos you pick** in *Phone photos* (through Android's photo picker: Bromide
   only sees the photos you choose) and **a memory card folder you pick** in
   *Develop from card*.
@@ -25,7 +26,7 @@ to anyone, including its developer.
 
 - Developed photos go to `Pictures/Bromide` on your phone, with the original's
   EXIF information (date, camera, lens, exposure settings, and location if the
-  original had one and you allowed it) and the film recipe used.
+  original had one) and the film recipe used.
 - Your settings (cameras, films, adjustments) and a small copy of the latest
   photo (used to preview films) stay in Bromide's private storage. Android may
   include the settings in your own device backup; photos are excluded.

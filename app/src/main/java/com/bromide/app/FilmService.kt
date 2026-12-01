@@ -87,10 +87,10 @@ class FilmService : Service() {
             server = null
         }
         if (wantWatch && watcher == null) {
-            if (PhotoWatcher.hasPhotoAccess(this)) {
+            if (PhotoWatcher.hasFolder(this, settings)) {
                 watcher = PhotoWatcher(this, settings, inbox) { file, camera -> onPhoto(file, null, camera) }.also { it.start() }
             } else {
-                ServiceState.log("camera app: Bromide can't see the phone's photos yet")
+                ServiceState.log("camera app: no folder to look in yet")
             }
         }
         if (!wantWatch && watcher != null) {
@@ -99,7 +99,7 @@ class FilmService : Service() {
         }
         ServiceState.update {
             it.copy(ftpOn = server != null, watchOn = watcher != null,
-                    needsPhotoAccess = wantWatch && watcher == null)
+                    needsFolder = wantWatch && watcher == null)
         }
 
         if (server == null && watcher == null) {

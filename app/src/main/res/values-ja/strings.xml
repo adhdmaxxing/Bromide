@@ -346,7 +346,6 @@
     <string name="turn_on">オンにする</string>
     <string name="home_ready">準備OK</string>
     <string name="home_tap_start">「開始」をタップして、撮影しましょう。</string>
-    <string name="home_will_ask_photos">カメラアプリが保存した写真を取り込むため、Bromideが写真へのアクセスを求めます。</string>
     <string name="developing">現像中…</string>
     <string name="home_connected">カメラ接続中</string>
     <string name="home_waiting">写真を待っています</string>
@@ -359,10 +358,6 @@
     <string name="home_hotspot_notice">オンにするまで、FTPカメラは接続できません。</string>
     <string name="home_host_changed">テザリングのアドレスが変わりました</string>
     <string name="home_host_changed_text">カメラのFTPホストを%1$sに設定してください（以前は%2$s）。</string>
-    <string name="home_no_photo_access">Bromideが写真にアクセスできません</string>
-    <string name="home_no_photo_access_text">カメラアプリが保存した写真を取り込むために必要です。</string>
-    <string name="home_partial_access">Bromideは選んだ写真しか見られません</string>
-    <string name="home_partial_access_text">カメラアプリが保存した新しい写真を現像するには、Bromideの設定で「すべて許可」を選んでください。</string>
     <string name="home_phone_entry">このスマホで撮った写真を現像</string>
     <string name="home_just_developed">現像したて</string>
     <string name="from_raw">RAWから</string>
@@ -375,7 +370,6 @@
     <string name="onboard_waiting_hotspot">テザリングを待っています…</string>
     <string name="onboard_camera_joined">カメラが接続されました</string>
     <string name="onboard_waiting_camera">カメラを待っています…</string>
-    <string name="onboard_allow_photos">写真へのアクセスを許可</string>
     <string name="onboard_start_shooting">撮影を始める</string>
     <string name="onboard_waiting_photo">写真を待っています…</string>
     <string name="onboard_phone_only">今はこのスマホの写真だけ</string>
@@ -431,15 +425,12 @@
     <string name="onboard_ftp_raw">RAW+JPEGで撮影していますか？ 最高画質にするには両方を送ってください。まずJPEGが表示され、あとからRAW版に置き換わります。JPEGだけを送っても使え、そのほうが速く仕上がります。</string>
     <string name="onboard_waiting_connect">カメラの接続を待っています…</string>
     <string name="onboard_starting">Bromideを起動しています…</string>
-    <string name="onboard_access_title">新しい写真へのアクセスを許可</string>
-    <string name="onboard_access_text">%1$sは受け取った写真をこのスマホに保存します。Bromideが現像するには、その写真へのアクセスが必要です。</string>
-    <string name="onboard_access_text_other">カメラのアプリは受け取った写真をこのスマホに保存します。Bromideが現像するには、その写真へのアクセスが必要です。</string>
+    <string name="onboard_access_title">写真の保存先をBromideに教える</string>
+    <string name="onboard_access_text">%1$sは受け取った写真をこのスマホのフォルダに保存します。多くの場合、DCIMかPicturesの中にあるアプリ名のフォルダです。そのフォルダを選んでください。Bromideが見るのはその中だけで、ほかの写真は見ません。</string>
+    <string name="onboard_access_text_other">カメラのアプリは受け取った写真をこのスマホのフォルダに保存します。多くの場合、DCIMかPicturesの中にあるアプリ名のフォルダです。そのフォルダを選んでください。Bromideが見るのはその中だけで、ほかの写真は見ません。</string>
     <!-- %1$s is a brand, "Sony" -->
     <string name="onboard_access_only">取り込むのは%1$sのカメラで撮った写真だけです。スマホで撮った写真やスクリーンショットには触れず、元の写真もアプリが保存した場所に残ります。</string>
     <string name="onboard_access_only_other">取り込むのはカメラで撮った写真だけです。スマホで撮った写真やスクリーンショットには触れず、元の写真もアプリが保存した場所に残ります。</string>
-    <string name="onboard_access_ok">Bromideが新しい写真にアクセスできます</string>
-    <string name="onboard_access_partial">Bromideはまだ写真にアクセスできません。Androidで「写真と動画を選択」が表示された場合は、代わりに「すべて許可」を選んでください。そうしないと、Bromideは新しい写真を見られません。</string>
-    <string name="onboard_open_app_settings">Bromideのアプリ設定を開く</string>
     <string name="onboard_pair_title">カメラを%1$sとペアリング</string>
     <string name="onboard_pair_title_other">カメラをアプリとペアリング</string>
     <string name="onboard_pair_install">%1$sをインストールし、カメラをペアリングしてください。手順はアプリが案内します。</string>
@@ -515,4 +506,15 @@
         <item quantity="other">%1$d枚の写真が、ロック解除後の現像を待っています。</item>
     </plurals>
     <string name="settings_discard_latent">現像待ちの写真を削除</string>
+    <string name="onboard_folder_hint">どれかわからない場合はDCIMを選んでください。その中のフォルダも確認します。</string>
+    <string name="onboard_folder_ok">Bromideが新しい写真を探すフォルダ：</string>
+    <string name="onboard_add_folder">フォルダを追加</string>
+    <string name="onboard_choose_folder">フォルダを選択</string>
+    <string name="home_will_ask_folder">カメラアプリが写真を保存するフォルダをBromideが尋ねます。</string>
+    <string name="home_no_folder">カメラアプリの保存先がわかりません</string>
+    <string name="home_no_folder_text">そのフォルダを一度選んでください。Bromideはその中だけを見ます。</string>
+    <string name="choose">選択</string>
+    <string name="settings_app_folders">カメラアプリのフォルダ</string>
+    <string name="settings_app_folders_desc">カメラアプリが写真を保存する場所です。Bromideはこれらのフォルダの中だけで新しい写真を探します。</string>
+    <string name="settings_add_folder">フォルダを追加</string>
 </resources>

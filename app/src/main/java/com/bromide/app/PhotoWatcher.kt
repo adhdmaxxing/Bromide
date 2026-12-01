@@ -1,16 +1,13 @@
 package com.bromide.app
 
-import android.Manifest
-import android.content.ContentUris
 import android.content.Context
-import android.content.pm.PackageManager
-import android.database.ContentObserver
+import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
-import android.provider.MediaStore
-import androidx.core.content.ContextCompat
+import android.provider.DocumentsContract
+import android.provider.DocumentsContract.Document
 import androidx.exifinterface.media.ExifInterface
 import java.io.File
 import java.util.Locale
@@ -19,9 +16,10 @@ import java.util.Locale
  * Develops photos that a camera maker's app (Creators' App, Camera Connect,
  * SnapBridge, XApp, LUMIX Sync…) saves on the phone.
  *
- * It watches the phone's photo library for new pictures and keeps the ones whose
- * EXIF make matches one of your "through the app" cameras, so photos from the
- * phone's own camera, screenshots and downloads are left alone. The originals
+ * It looks in the folders you showed it with Android's folder picker (Bromide only
+ * ever sees those folders, never the rest of your photos) for new pictures, and keeps
+ * the ones whose EXIF make matches one of your "through the app" cameras, so photos
+ * from the phone's own camera, screenshots and downloads are left alone. The originals
  * stay where the app saved them.
  */
 class PhotoWatcher(
@@ -32,24 +30,14 @@ class PhotoWatcher(
 ) {
     private var thread: HandlerThread? = null
     private var handler: Handler? = null
-    private var observer: ContentObserver? = null
     /** Size seen at the previous look, for files that may still be written. */
-    private val lastSize = HashMap<Long, Long>()
+    private val lastSize = HashMap<String, Long>()
 
     fun start() {
         val t = HandlerThread("bromide-watch").apply { start() }
         val h = Handler(t.looper)
         thread = t
         handler = h
-        val now = System.currentTimeMillis() / 1000
-        // Catch up on photos the app saved while Bromide was off, but not on a whole old library.
-        if (settings.watchSince < now - CATCH_UP_S) settings.watchSince = now - CATCH_UP_S
-        val obs = object : ContentObserver(h) {
-            override fun onChange(selfChange: Boolean) = schedule(300)
-        }
-        context.contentResolver.registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, obs)
-        observer = obs
-        // Some apps don't trigger the observer reliably: also look every few seconds.
         h.post(object : Runnable {
             override fun run() {
                 poll()
@@ -59,8 +47,6 @@ class PhotoWatcher(
     }
 
     fun stop() {
-        observer?.let { context.contentResolver.unregisterContentObserver(it) }
-        observer = null
         thread?.quitSafely()
         thread = null
         handler = null
@@ -77,74 +63,86 @@ class PhotoWatcher(
     private fun poll() {
         val cams = settings.cameras.filter { it.link == Link.App }
         if (cams.isEmpty()) return
-        var since = settings.watchSince
-        val seen = settings.watchSeen.toMutableList()
-        val seenSet = seen.toHashSet()
-        var changed = false
+        val folders = folders(context, settings)
+        ServiceState.update { if (it.needsFolder == folders.isEmpty()) it else it.copy(needsFolder = folders.isEmpty()) }
+        if (folders.isEmpty()) return
+
         val nowMs = System.currentTimeMillis()
+        // Catch up on photos the app saved while Bromide was off, but not on a whole old library.
+        val cutoff = nowMs - CATCH_UP_MS
+        val handled = settings.watchDone.toMutableMap()
+        var changed = false
 
-        val projection = arrayOf(
-            MediaStore.Images.Media._ID, MediaStore.Images.Media.DISPLAY_NAME, MediaStore.Images.Media.RELATIVE_PATH,
-            MediaStore.Images.Media.SIZE, MediaStore.Images.Media.DATE_ADDED, MediaStore.Images.Media.DATE_MODIFIED,
-        )
-        try {
-            context.contentResolver.query(
-                MediaStore.Images.Media.EXTERNAL_CONTENT_URI, projection,
-                "${MediaStore.Images.Media.DATE_ADDED} >= ?", arrayOf((since - LOOKBACK_S).toString()),
-                "${MediaStore.Images.Media.DATE_ADDED} ASC, ${MediaStore.Images.Media._ID} ASC"
-            )?.use { c ->
-                while (c.moveToNext()) {
-                    val id = c.getLong(0)
-                    if (id in seenSet) continue
-                    val name = c.getString(1) ?: continue
-                    val path = c.getString(2) ?: ""
-                    val size = c.getLong(3)
-                    val added = c.getLong(4)
-                    val modifiedMs = c.getLong(5) * 1000
-
+        for (tree in folders) {
+            try {
+                scan(tree) { docId, name, path, size, modifiedMs ->
+                    if (docId in handled || modifiedMs < cutoff) return@scan
                     fun done() {
-                        seen += id
-                        seenSet += id
-                        lastSize.remove(id)
-                        if (added > since) since = added
+                        handled[docId] = modifiedMs
+                        lastSize.remove(docId)
                         changed = true
                     }
 
-                    if (isExcluded(path) || (!Developer.isImage(name) && !com.bromide.engine.RawDecoder.isRaw(name))) {
-                        done(); continue
+                    if (!Developer.isImage(name) && !com.bromide.engine.RawDecoder.isRaw(name)) {
+                        done(); return@scan
                     }
                     // Still being written? Wait until its size holds still.
-                    if (size <= 0) continue
-                    if (nowMs - modifiedMs < SETTLE_MS && lastSize[id] != size) {
-                        lastSize[id] = size
+                    if (size <= 0) return@scan
+                    if (nowMs - modifiedMs < SETTLE_MS && lastSize[docId] != size) {
+                        lastSize[docId] = size
                         schedule(SETTLE_MS)
-                        continue
+                        return@scan
                     }
 
-                    val uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id)
-                    val camera = cameraFor(uri, cams, added)
+                    val uri = DocumentsContract.buildDocumentUriUsingTree(tree, docId)
+                    val camera = cameraFor(uri, cams, modifiedMs / 1000)
                     if (camera == null) {
-                        done(); continue
+                        done(); return@scan
                     }
                     val file = try {
                         copyToInbox(uri, name)
                     } catch (e: Exception) {
                         ServiceState.log("couldn't read $name from $path: ${e.message}")
-                        done(); continue
+                        done(); return@scan
                     }
                     ServiceState.log("$name from ${path.trimEnd('/')} (${camera.name})")
                     done()
                     onPhoto(file, camera)
                 }
+            } catch (e: SecurityException) {
+                ServiceState.log("lost access to ${label(tree)}")
+            } catch (e: Exception) {
+                ServiceState.log("photo watch: $e")
             }
-        } catch (e: SecurityException) {
-            ServiceState.update { it.copy(needsPhotoAccess = true) }
-        } catch (e: Exception) {
-            ServiceState.log("photo watch: $e")
         }
-        if (changed) {
-            settings.watchSince = since
-            settings.watchSeen = seen
+
+        // Forget what has left the catch-up window: it's never looked at again.
+        val before = handled.size
+        handled.values.removeAll { it < cutoff - LOOKBACK_MS }
+        if (changed || handled.size != before) settings.watchDone = handled
+    }
+
+    /** Every file in [tree] and its subfolders (a few levels down, skipping the phone's own camera and screenshots). */
+    private fun scan(tree: Uri, onFile: (docId: String, name: String, path: String, size: Long, modifiedMs: Long) -> Unit) {
+        val cols = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE,
+                           Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED)
+        val stack = ArrayDeque<Triple<String, String, Int>>()
+        stack.add(Triple(DocumentsContract.getTreeDocumentId(tree), label(tree) + "/", 0))
+        while (stack.isNotEmpty()) {
+            val (dirId, dirPath, depth) = stack.removeLast()
+            val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, dirId)
+            context.contentResolver.query(children, cols, null, null, null)?.use { c ->
+                while (c.moveToNext()) {
+                    val id = c.getString(0) ?: continue
+                    val name = c.getString(1) ?: continue
+                    if (c.getString(2) == Document.MIME_TYPE_DIR) {
+                        val sub = "$dirPath$name/"
+                        if (depth < MAX_DEPTH && !isExcluded(sub)) stack.add(Triple(id, sub, depth + 1))
+                    } else {
+                        onFile(id, name, dirPath, if (c.isNull(3)) 0 else c.getLong(3), c.getLong(4))
+                    }
+                }
+            }
         }
     }
 
@@ -167,9 +165,8 @@ class PhotoWatcher(
     private fun copyToInbox(uri: Uri, name: String): File {
         val dir = File(inbox, "app").apply { mkdirs() }
         val dst = File(dir, name)
-        // With media-location access, keep the GPS position the app may have added.
-        val src = if (hasLocationAccess(context)) MediaStore.setRequireOriginal(uri) else uri
-        context.contentResolver.openInputStream(src)?.use { input ->
+        // Read through the folder grant: the file as the app saved it, GPS position included.
+        context.contentResolver.openInputStream(uri)?.use { input ->
             dst.outputStream().use { input.copyTo(it, 1 shl 16) }
         } ?: throw IllegalStateException("no data")
         return dst
@@ -178,9 +175,14 @@ class PhotoWatcher(
     companion object {
         private const val POLL_MS = 3000L
         private const val SETTLE_MS = 2000L
-        /** Look a little before the last photo seen: some apps finish files out of order. */
-        private const val LOOKBACK_S = 300L
-        private const val CATCH_UP_S = 12 * 60 * 60L
+        /** Kept a little past the catch-up window: some apps finish files out of order. */
+        private const val LOOKBACK_MS = 60 * 60 * 1000L
+        private const val CATCH_UP_MS = 12 * 60 * 60 * 1000L
+        /** Subfolder levels looked into below a picked folder (DCIM -> DCIM/App -> DCIM/App/Date). */
+        private const val MAX_DEPTH = 2
+
+        /** Where the folder picker opens: most camera apps save under DCIM. */
+        val pickerStart: Uri get() = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:DCIM")
 
         /** Folders that never hold photos from a camera app. */
         fun isExcluded(relativePath: String): Boolean {
@@ -189,30 +191,31 @@ class PhotoWatcher(
                 p.contains("screenshot") || p.contains("screen record")
         }
 
-        /** The permission that lets Bromide see other apps' photos. */
-        val photoPermission: String
-            get() = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES
-                    else Manifest.permission.READ_EXTERNAL_STORAGE
+        /** The camera-app folders Bromide may still read (a grant can be taken back in Android's settings). */
+        fun folders(context: Context, settings: Settings): List<Uri> {
+            val granted = context.contentResolver.persistedUriPermissions.filter { it.isReadPermission }.map { it.uri }.toSet()
+            return settings.watchFolders.map(Uri::parse).filter { it in granted }
+        }
 
-        /** What to ask for: on Android 14+ also the "selected photos" permission, so a partial grant can be told apart. */
-        val photoPermissions: List<String>
-            get() = if (Build.VERSION.SDK_INT >= 34) listOf(photoPermission, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)
-                    else listOf(photoPermission)
+        fun hasFolder(context: Context, settings: Settings) = folders(context, settings).isNotEmpty()
 
-        fun hasPhotoAccess(context: Context) =
-            ContextCompat.checkSelfPermission(context, photoPermission) == PackageManager.PERMISSION_GRANTED
+        /** Keeps read access to a folder picked in Android's folder picker, across restarts. */
+        fun addFolder(context: Context, settings: Settings, tree: Uri): Boolean = try {
+            context.contentResolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            if (tree.toString() !in settings.watchFolders) settings.watchFolders = settings.watchFolders + tree.toString()
+            true
+        } catch (e: SecurityException) {
+            false
+        }
 
-        /**
-         * Android 14+ "selected photos only": Bromide sees the few photos picked, never the new
-         * ones a camera app saves, so the camera-app link can't work.
-         */
-        fun hasPartialAccess(context: Context) =
-            Build.VERSION.SDK_INT >= 34 && !hasPhotoAccess(context) &&
-                ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED) ==
-                PackageManager.PERMISSION_GRANTED
+        fun removeFolder(context: Context, settings: Settings, tree: Uri) {
+            runCatching { context.contentResolver.releasePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+            settings.watchFolders = settings.watchFolders - tree.toString()
+        }
 
-        fun hasLocationAccess(context: Context) =
-            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_MEDIA_LOCATION) ==
-                PackageManager.PERMISSION_GRANTED
+        /** "DCIM/Creators' App" for a picked folder. */
+        fun label(tree: Uri): String =
+            runCatching { DocumentsContract.getTreeDocumentId(tree).substringAfter(':').trim('/') }.getOrNull()
+                ?.ifEmpty { null } ?: tree.lastPathSegment ?: tree.toString()
     }
 }

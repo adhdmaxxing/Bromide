@@ -104,23 +104,26 @@ fun HomeScreen(app: AppState, nav: (Route) -> Unit) {
     val live = app.cameras.filter { it.live }
     val hasFtp = live.any { it.link == Link.Ftp }
     val hasApp = live.any { it.link == Link.App }
-    var photoAccess by remember { mutableStateOf(PhotoWatcher.hasPhotoAccess(context)) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { photoAccess = PhotoWatcher.hasPhotoAccess(context) }
+    var hasFolder by remember { mutableStateOf(PhotoWatcher.hasFolder(context, settings)) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { hasFolder = PhotoWatcher.hasFolder(context, settings) }
 
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        photoAccess = PhotoWatcher.hasPhotoAccess(context)
         FilmService.start(context)
     }
-    /** Start (or refresh) receiving, asking first for what it needs: notifications, and photos for app cameras. */
-    val start = {
-        val perms = mutableListOf<String>()
-        if (Build.VERSION.SDK_INT >= 33) perms += Manifest.permission.POST_NOTIFICATIONS
-        if (hasApp && !photoAccess) perms += PhotoWatcher.photoPermissions + Manifest.permission.ACCESS_MEDIA_LOCATION
-        if (perms.isEmpty()) FilmService.start(context) else permissions.launch(perms.toTypedArray())
+    /** Start (or refresh) receiving, asking for notifications first. */
+    val launch = {
+        if (Build.VERSION.SDK_INT >= 33) permissions.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
+        else FilmService.start(context)
     }
+    /** App cameras: show Bromide the folder the app saves to (once), then start. */
+    val pickFolder = rememberFolderPicker(settings) {
+        hasFolder = PhotoWatcher.hasFolder(context, settings)
+        launch()
+    }
+    val start = { if (hasApp && !hasFolder) pickFolder() else launch() }
 
     // Open the app ready to go: no Start button needed.
-    val canListen = (hasFtp && addresses.isNotEmpty()) || (hasApp && photoAccess)
+    val canListen = (hasFtp && addresses.isNotEmpty()) || (hasApp && hasFolder)
     var autoStarted by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(canListen, status.running) {
         if (!autoStarted && settings.setupDone && settings.autoStart && canListen && !status.running) {
@@ -162,8 +165,9 @@ fun HomeScreen(app: AppState, nav: (Route) -> Unit) {
                 cameras = app.cameras,
                 stock = app.stock,
                 cameraHost = settings.cameraHost,
-                photoAccess = photoAccess,
+                hasFolder = hasFolder,
                 onStart = start,
+                onPickFolder = pickFolder,
                 onStop = { FilmService.stop(context) },
                 nav = nav,
             )
@@ -244,8 +248,9 @@ private fun ConnectionCard(
     cameras: List<Camera>,
     stock: Stock,
     cameraHost: String?,
-    photoAccess: Boolean,
+    hasFolder: Boolean,
     onStart: () -> Unit,
+    onPickFolder: () -> Unit,
     onStop: () -> Unit,
     nav: (Route) -> Unit,
 ) {
@@ -259,7 +264,7 @@ private fun ConnectionCard(
     val blockedByHotspot = hasFtp && !hasApp && hotspotOff
     val current = addresses.firstOrNull()?.ip
     val hostChanged = hasFtp && cameraHost != null && current != null && cameraHost != current && !status.cameraSeen
-    val needsAccess = hasApp && (!photoAccess || status.needsPhotoAccess)
+    val needsFolder = hasApp && (!hasFolder || status.needsFolder)
 
     // Setting up or blocked: a full card with its one action. Ready or running: one compact status
     // line (tap it for your cameras), with notices under it only when something needs you.
@@ -324,9 +329,9 @@ private fun ConnectionCard(
                             Text(stringResource(R.string.start))
                         }
                     }
-                    if (needsAccess) {
+                    if (needsFolder) {
                         VSpace(8.dp)
-                        Text(stringResource(R.string.home_will_ask_photos),
+                        Text(stringResource(R.string.home_will_ask_folder),
                              color = FB.Muted, style = MaterialTheme.typography.bodySmall)
                     }
                     status.error?.let { VSpace(8.dp); Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
@@ -368,13 +373,9 @@ private fun ConnectionCard(
                             TextButton(onClick = { clipboard.setText(AnnotatedString(current ?: "")) }) { Text(stringResource(R.string.copy), color = FB.Accent) }
                         }
                     }
-                    if (needsAccess && PhotoWatcher.hasPartialAccess(context)) {
-                        Notice(stringResource(R.string.home_partial_access), stringResource(R.string.home_partial_access_text)) {
-                            TextButton(onClick = { openAppSettings(context) }) { Text(stringResource(R.string.settings), color = FB.Accent) }
-                        }
-                    } else if (needsAccess) {
-                        Notice(stringResource(R.string.home_no_photo_access), stringResource(R.string.home_no_photo_access_text)) {
-                            TextButton(onClick = onStart) { Text(stringResource(R.string.allow), color = FB.Accent) }
+                    if (needsFolder) {
+                        Notice(stringResource(R.string.home_no_folder), stringResource(R.string.home_no_folder_text)) {
+                            TextButton(onClick = onPickFolder) { Text(stringResource(R.string.choose), color = FB.Accent) }
                         }
                     }
                     status.error?.let {

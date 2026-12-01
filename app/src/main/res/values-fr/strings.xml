@@ -364,7 +364,6 @@
     <string name="turn_on">Activer</string>
     <string name="home_ready">Prêt quand vous l’êtes</string>
     <string name="home_tap_start">Touchez Démarrer, puis photographiez.</string>
-    <string name="home_will_ask_photos">Bromide vous demandera l’accès à vos photos, pour récupérer celles qu’enregistre l’application de votre appareil.</string>
     <string name="developing">Développement…</string>
     <string name="home_connected">Appareil connecté</string>
     <string name="home_waiting">En attente de photos</string>
@@ -377,10 +376,6 @@
     <string name="home_hotspot_notice">Vos appareils FTP ne peuvent pas se connecter tant qu’il est désactivé.</string>
     <string name="home_host_changed">L’adresse de votre point d’accès a changé</string>
     <string name="home_host_changed_text">Sur l’appareil, réglez l’hôte FTP sur %1$s (c’était %2$s).</string>
-    <string name="home_no_photo_access">Bromide ne voit pas vos photos</string>
-    <string name="home_no_photo_access_text">Il en a besoin pour récupérer ce qu’enregistre l’application de votre appareil.</string>
-    <string name="home_partial_access">Bromide ne voit que les photos choisies</string>
-    <string name="home_partial_access_text">Pour développer les nouvelles photos de l’application de votre appareil, autorisez l’accès à toutes les photos dans les paramètres de Bromide.</string>
     <string name="home_phone_entry">Développer les photos prises avec ce téléphone</string>
     <string name="home_just_developed">Tout juste développée</string>
     <string name="from_raw">depuis le RAW</string>
@@ -393,7 +388,6 @@
     <string name="onboard_waiting_hotspot">En attente du point d’accès…</string>
     <string name="onboard_camera_joined">L’appareil y est connecté</string>
     <string name="onboard_waiting_camera">En attente de l’appareil…</string>
-    <string name="onboard_allow_photos">Autoriser l’accès aux photos</string>
     <string name="onboard_start_shooting">Commencer à photographier</string>
     <string name="onboard_waiting_photo">En attente d’une photo…</string>
     <string name="onboard_phone_only">Seulement les photos de ce téléphone pour l’instant</string>
@@ -449,15 +443,12 @@
     <string name="onboard_ftp_raw">Vous photographiez en RAW+JPEG ? Envoyez les deux pour la meilleure qualité : le JPEG apparaît d’abord, puis la version RAW le remplace. N’envoyer que les JPEG fonctionne aussi, et c’est plus rapide.</string>
     <string name="onboard_waiting_connect">En attente de la connexion de l’appareil…</string>
     <string name="onboard_starting">Démarrage de Bromide…</string>
-    <string name="onboard_access_title">Laissez Bromide voir les nouvelles photos</string>
-    <string name="onboard_access_text">%1$s enregistre sur ce téléphone les photos qu’elle reçoit. Bromide doit les voir pour les développer.</string>
-    <string name="onboard_access_text_other">L’application de votre appareil enregistre sur ce téléphone les photos qu’elle reçoit. Bromide doit les voir pour les développer.</string>
+    <string name="onboard_access_title">Montrez à Bromide où arrivent les photos</string>
+    <string name="onboard_access_text">%1$s enregistre les photos qu’elle reçoit dans un dossier de ce téléphone, en général dans DCIM ou Pictures, au nom de l’application. Choisissez ce dossier : Bromide ne voit que son contenu, jamais le reste de vos photos.</string>
+    <string name="onboard_access_text_other">L’application de votre appareil enregistre les photos qu’elle reçoit dans un dossier de ce téléphone, en général dans DCIM ou Pictures, au nom de l’application. Choisissez ce dossier : Bromide ne voit que son contenu, jamais le reste de vos photos.</string>
     <!-- %1$s is a brand, "Sony" -->
     <string name="onboard_access_only">Il ne récupère que les photos prises par un appareil %1$s. Les photos du téléphone et les captures d’écran ne sont pas touchées, et les originaux restent là où l’application les a enregistrés.</string>
     <string name="onboard_access_only_other">Il ne récupère que les photos prises par un appareil photo. Les photos du téléphone et les captures d’écran ne sont pas touchées, et les originaux restent là où l’application les a enregistrés.</string>
-    <string name="onboard_access_ok">Bromide voit les nouvelles photos</string>
-    <string name="onboard_access_partial">Bromide ne voit toujours pas vos photos. Si Android vous a proposé de sélectionner des photos, choisissez plutôt de tout autoriser : sinon, Bromide ne voit pas les nouvelles photos.</string>
-    <string name="onboard_open_app_settings">Ouvrir les paramètres de l’appli Bromide</string>
     <string name="onboard_pair_title">Associez l’appareil à %1$s</string>
     <string name="onboard_pair_title_other">Associez l’appareil à son application</string>
     <string name="onboard_pair_install">Installez %1$s et associez-y votre appareil. L’application vous guide.</string>
@@ -551,4 +542,15 @@
         <item quantity="other">%1$d photos seront développées dès que Bromide sera débloqué.</item>
     </plurals>
     <string name="settings_discard_latent">Supprimer les photos en attente</string>
+    <string name="onboard_folder_hint">Vous ne savez pas lequel ? Choisissez DCIM : Bromide regarde aussi dans les dossiers qu’il contient.</string>
+    <string name="onboard_folder_ok">Bromide cherche les nouvelles photos dans :</string>
+    <string name="onboard_add_folder">Ajouter un autre dossier</string>
+    <string name="onboard_choose_folder">Choisir le dossier</string>
+    <string name="home_will_ask_folder">Bromide vous demandera dans quel dossier l’application de votre appareil enregistre les photos.</string>
+    <string name="home_no_folder">Bromide ne sait pas où l’application de votre appareil enregistre les photos</string>
+    <string name="home_no_folder_text">Montrez-lui ce dossier une fois. Il ne regarde que là.</string>
+    <string name="choose">Choisir</string>
+    <string name="settings_app_folders">Dossiers des applications d’appareil</string>
+    <string name="settings_app_folders_desc">Là où les applications de vos appareils enregistrent les photos. Bromide ne cherche les nouvelles photos que dans ces dossiers.</string>
+    <string name="settings_add_folder">Ajouter un dossier</string>
 </resources>

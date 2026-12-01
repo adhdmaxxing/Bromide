@@ -124,18 +124,13 @@ fun OnboardingScreen(app: AppState, cameraId: String?, onDone: () -> Unit, onFro
         else FilmService.start(context)
     }
 
-    var photoAccess by remember { mutableStateOf(PhotoWatcher.hasPhotoAccess(context)) }
-    var askedAccess by rememberSaveable { mutableStateOf(false) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { photoAccess = PhotoWatcher.hasPhotoAccess(context) }
-    val accessPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        askedAccess = true
-        photoAccess = PhotoWatcher.hasPhotoAccess(context)
-        if (photoAccess) FilmService.start(context)  // starts the watcher, or adds it to a running session
-    }
-    fun askAccess() {
-        val perms = (PhotoWatcher.photoPermissions + Manifest.permission.ACCESS_MEDIA_LOCATION).toMutableList()
-        if (Build.VERSION.SDK_INT >= 33) perms += Manifest.permission.POST_NOTIFICATIONS
-        accessPermission.launch(perms.toTypedArray())
+    // Camera-app link: the folder(s) the app saves to, picked in Android's folder picker.
+    var folders by remember { mutableStateOf(PhotoWatcher.folders(context, settings)) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { folders = PhotoWatcher.folders(context, settings) }
+    val pickFolder = rememberFolderPicker(settings) { added ->
+        folders = PhotoWatcher.folders(context, settings)
+        // Starts the watcher, or adds it to a running session.
+        if (added) { if (status.running) FilmService.start(context) else ensureRunning() }
     }
 
     val res = LocalResources.current
@@ -208,7 +203,10 @@ fun OnboardingScreen(app: AppState, cameraId: String?, onDone: () -> Unit, onFro
                     Step.Hotspot -> HotspotStep(host)
                     Step.Join -> JoinStep(b)
                     Step.Ftp -> FtpStep(b, host, status.port, settings.user, settings.password.takeIf { settings.requirePassword }, status.running)
-                    Step.Access -> AccessStep(b, photoAccess, askedAccess || PhotoWatcher.hasPartialAccess(context))
+                    Step.Access -> AccessStep(b, folders, onAdd = pickFolder) { f ->
+                        PhotoWatcher.removeFolder(context, settings, f)
+                        folders = PhotoWatcher.folders(context, settings)
+                    }
                     Step.PairApp -> PairAppStep(b)
                     Step.Card -> CardStep()
                     Step.FirstPhoto -> FirstPhotoStep(b, link ?: Link.Ftp, mine, cameraConnected)
@@ -234,8 +232,8 @@ fun OnboardingScreen(app: AppState, cameraId: String?, onDone: () -> Unit, onFro
                 enabled = cameraConnected
             }
             Step.Access -> {
-                if (photoAccess) action = { FilmService.start(context); next() }
-                else { label = stringResource(R.string.onboard_allow_photos); action = ::askAccess }
+                if (folders.isNotEmpty()) action = { FilmService.start(context); next() }
+                else { label = stringResource(R.string.onboard_choose_folder); action = pickFolder }
             }
             Step.PairApp -> action = { ensureRunning(); next() }
             Step.Card -> { label = stringResource(R.string.done); action = finish }
@@ -458,8 +456,7 @@ private fun FtpStep(brand: Brand, host: String?, port: Int, user: String, passwo
 }
 
 @Composable
-private fun AccessStep(brand: Brand, granted: Boolean, asked: Boolean) {
-    val context = LocalContext.current
+private fun AccessStep(brand: Brand, folders: List<Uri>, onAdd: () -> Unit, onRemove: (Uri) -> Unit) {
     val res = LocalResources.current
     StepTitle(stringResource(R.string.onboard_kicker_app), stringResource(R.string.onboard_access_title))
     Text(if (brand == Brand.Other) stringResource(R.string.onboard_access_text_other)
@@ -470,13 +467,15 @@ private fun AccessStep(brand: Brand, granted: Boolean, asked: Boolean) {
         else stringResource(R.string.onboard_access_only, brand.label(res)),
         color = FB.Muted
     )
+    VSpace(12.dp)
+    Text(stringResource(R.string.onboard_folder_hint), color = FB.Muted)
     VSpace(20.dp)
-    if (granted) {
-        Check(stringResource(R.string.onboard_access_ok))
-    } else if (asked) {
-        Text(stringResource(R.string.onboard_access_partial), color = MaterialTheme.colorScheme.error)
+    if (folders.isNotEmpty()) {
+        Check(stringResource(R.string.onboard_folder_ok))
         VSpace(8.dp)
-        OutlinedButton(shape = ButtonShape, onClick = { openAppSettings(context) }) { Text(stringResource(R.string.onboard_open_app_settings), color = FB.Paper) }
+        WatchFolderList(folders, onRemove)
+        VSpace(8.dp)
+        OutlinedButton(shape = ButtonShape, onClick = onAdd) { Text(stringResource(R.string.onboard_add_folder), color = FB.Paper) }
     }
 }
 

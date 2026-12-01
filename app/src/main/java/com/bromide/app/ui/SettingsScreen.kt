@@ -43,7 +43,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bromide.app.Billing
 import com.bromide.app.BuildConfig
+import com.bromide.app.FilmService
+import com.bromide.app.Link
+import com.bromide.app.PhotoWatcher
 import com.bromide.app.Roll
+import com.bromide.app.ServiceState
 
 @Composable
 fun SettingsScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
@@ -70,6 +74,24 @@ fun SettingsScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
             }
             Text(stringResource(R.string.settings_per_film),
                  color = FB.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+        }
+
+        // Cameras linked through their maker's app: the folders Bromide looks in.
+        var folders by remember { mutableStateOf(PhotoWatcher.folders(context, settings)) }
+        val pickFolder = rememberFolderPicker(settings) { added ->
+            folders = PhotoWatcher.folders(context, settings)
+            if (added && ServiceState.status.value.running) FilmService.start(context)
+        }
+        if (folders.isNotEmpty() || app.cameras.any { it.link == Link.App }) {
+            Group(stringResource(R.string.settings_app_folders)) {
+                Text(stringResource(R.string.settings_app_folders_desc),
+                     color = FB.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 4.dp))
+                WatchFolderList(folders) { f ->
+                    PhotoWatcher.removeFolder(context, settings, f)
+                    folders = PhotoWatcher.folders(context, settings)
+                }
+                TextButton(onClick = pickFolder) { Text(stringResource(R.string.settings_add_folder)) }
+            }
         }
 
         Group(stringResource(R.string.settings_camera_files)) {

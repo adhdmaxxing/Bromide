@@ -341,7 +341,6 @@
     <string name="turn_on">Turn on</string>
     <string name="home_ready">Ready when you are</string>
     <string name="home_tap_start">Tap Start, then shoot.</string>
-    <string name="home_will_ask_photos">Bromide will ask to see your photos, to pick up the ones your camera app saves.</string>
     <string name="developing">Developing…</string>
     <string name="home_connected">Camera connected</string>
     <string name="home_waiting">Waiting for photos</string>
@@ -354,10 +353,6 @@
     <string name="home_hotspot_notice">Your FTP cameras can\'t connect until it\'s on.</string>
     <string name="home_host_changed">Your hotspot\'s address changed</string>
     <string name="home_host_changed_text">On the camera, set the FTP host to %1$s (it was %2$s).</string>
-    <string name="home_no_photo_access">Bromide can\'t see your photos</string>
-    <string name="home_no_photo_access_text">It needs that to pick up what your camera app saves.</string>
-    <string name="home_partial_access">Bromide only sees the photos you picked</string>
-    <string name="home_partial_access_text">To develop new photos from your camera app, allow access to all photos in Bromide\'s settings.</string>
     <string name="home_phone_entry">Develop pictures taken with this phone</string>
     <string name="home_just_developed">Just developed</string>
     <string name="from_raw">from RAW</string>
@@ -370,7 +365,6 @@
     <string name="onboard_waiting_hotspot">Waiting for the hotspot…</string>
     <string name="onboard_camera_joined">The camera is connected to it</string>
     <string name="onboard_waiting_camera">Waiting for the camera…</string>
-    <string name="onboard_allow_photos">Allow access to photos</string>
     <string name="onboard_start_shooting">Start shooting</string>
     <string name="onboard_waiting_photo">Waiting for a photo…</string>
     <string name="onboard_phone_only">Just this phone\'s photos for now</string>
@@ -426,15 +420,12 @@
     <string name="onboard_ftp_raw">Shooting RAW+JPEG? Send both for the best quality: the JPEG appears first, then the RAW version replaces it. Sending only JPEGs also works, and is faster.</string>
     <string name="onboard_waiting_connect">Waiting for the camera to connect…</string>
     <string name="onboard_starting">Starting Bromide…</string>
-    <string name="onboard_access_title">Let Bromide see new photos</string>
-    <string name="onboard_access_text">%1$s saves the photos it receives on this phone. Bromide needs to see them to develop them.</string>
-    <string name="onboard_access_text_other">Your camera\'s app saves the photos it receives on this phone. Bromide needs to see them to develop them.</string>
+    <string name="onboard_access_title">Show Bromide where the photos land</string>
+    <string name="onboard_access_text">%1$s saves the photos it receives in a folder on this phone, usually in DCIM or Pictures and named after the app. Pick that folder: Bromide only sees what\'s in it, never the rest of your photos.</string>
+    <string name="onboard_access_text_other">Your camera\'s app saves the photos it receives in a folder on this phone, usually in DCIM or Pictures and named after the app. Pick that folder: Bromide only sees what\'s in it, never the rest of your photos.</string>
     <!-- %1$s is a brand, "Sony" -->
     <string name="onboard_access_only">It only picks up photos taken by a %1$s camera. Your phone\'s own photos and screenshots are left alone, and the originals stay where the app saved them.</string>
     <string name="onboard_access_only_other">It only picks up photos taken by a camera. Your phone\'s own photos and screenshots are left alone, and the originals stay where the app saved them.</string>
-    <string name="onboard_access_ok">Bromide can see new photos</string>
-    <string name="onboard_access_partial">Bromide still can\'t see your photos. If Android offered \"selected photos\", choose Allow all instead: Bromide can\'t see new photos otherwise.</string>
-    <string name="onboard_open_app_settings">Open Bromide\'s app settings</string>
     <string name="onboard_pair_title">Pair the camera with %1$s</string>
     <string name="onboard_pair_title_other">Pair the camera with its app</string>
     <string name="onboard_pair_install">Install %1$s and pair your camera in it. The app guides you.</string>
@@ -524,4 +515,15 @@
     </plurals>
     <string name="settings_discard_latent">Discard waiting photos</string>
 <!--NEXT-->
+    <string name="onboard_folder_hint">Not sure which one? Pick DCIM: Bromide also looks in the folders inside it.</string>
+    <string name="onboard_folder_ok">Bromide looks for new photos in:</string>
+    <string name="onboard_add_folder">Add another folder</string>
+    <string name="onboard_choose_folder">Choose the folder</string>
+    <string name="home_will_ask_folder">Bromide will ask which folder your camera app saves photos in.</string>
+    <string name="home_no_folder">Bromide doesn\'t know where your camera app saves photos</string>
+    <string name="home_no_folder_text">Show it that folder once. It only looks in there.</string>
+    <string name="choose">Choose</string>
+    <string name="settings_app_folders">Camera app folders</string>
+    <string name="settings_app_folders_desc">Where your camera apps save photos. Bromide looks for new photos only in these folders.</string>
+    <string name="settings_add_folder">Add a folder</string>
 </resources>

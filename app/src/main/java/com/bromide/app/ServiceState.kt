@@ -32,8 +32,8 @@ data class Status(
     /** Which sources run this session: the FTP server, the camera-app watcher. */
     val ftpOn: Boolean = false,
     val watchOn: Boolean = false,
-    /** The camera-app watcher can't run: Bromide may not read the phone's photos. */
-    val needsPhotoAccess: Boolean = false,
+    /** The camera-app watcher can't run: no folder to look in (none picked yet, or access taken back). */
+    val needsFolder: Boolean = false,
     val recent: List<Developed> = emptyList(),
     /** Bumped whenever a new photo arrives (refreshes "your last photo" previews). */
     val lastPhotoVersion: Int = 0,
