@@ -553,4 +553,8 @@
     <string name="settings_app_folders">Dossiers des applications d’appareil</string>
     <string name="settings_app_folders_desc">Là où les applications de vos appareils enregistrent les photos. Bromide ne cherche les nouvelles photos que dans ces dossiers.</string>
     <string name="settings_add_folder">Ajouter un dossier</string>
+    <string name="settings_theme">Thème</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
 </resources>

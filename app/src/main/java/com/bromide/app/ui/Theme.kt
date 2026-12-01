@@ -38,9 +38,9 @@ import androidx.compose.ui.unit.sp
 import com.bromide.app.R
 
 /**
- * Bromide's two looks, following the phone's dark mode:
+ * Bromide's two looks, following the phone's dark mode unless you pick one in Settings:
  * - **Night** (dark): night shadows on color negative (blue-black sinking into teal), warm paper
- *   whites, and the red-orange of halation around a light.
+ *   whites, and the red of halation around a light.
  * - **Print** (light): developed prints on a pale table, white borders, black ink, and the same
  *   halation red, deepened, kept for what matters.
  */
@@ -52,7 +52,7 @@ class Palette(
     /** Chips, tracks, selected rows. */
     val surfaceHigh: Color,
     val line: Color,
-    /** Halation red-orange: the one accent. */
+    /** Halation red: the one accent. */
     val accent: Color,
     /** Text and icons on [accent]. */
     val onAccent: Color,
@@ -76,7 +76,7 @@ val Night = Palette(
     surface = Color(0xFF101D20),
     surfaceHigh = Color(0xFF172A2D),
     line = Color(0xFF223A3D),
-    accent = Color(0xFFFF5A2A),
+    accent = Color(0xFFF2402B),
     onAccent = Color(0xFF140805),
     accentDark = Color(0xFF3A1A12),
     halation = Color(0xFFE5321B),
@@ -84,7 +84,7 @@ val Night = Palette(
     paper = Color(0xFFEFE8DC),
     muted = Color(0xFF8C9D9B),
     ok = Color(0xFF6CCB9F),
-    primary = Color(0xFFFF5A2A),
+    primary = Color(0xFFF2402B),
     onPrimary = Color(0xFF140805),
 )
 
@@ -110,6 +110,8 @@ val Print = Palette(
 object FB {
     var palette by mutableStateOf(Night)
         internal set
+    /** Light, dark, or as the phone is (Settings). */
+    var themeMode by mutableStateOf(com.bromide.app.ThemeMode.System)
     val Dark get() = palette.dark
     val Background get() = palette.background
     val Surface get() = palette.surface
@@ -204,7 +206,12 @@ private val shapes = Shapes(
 
 @Composable
 fun BromideTheme(content: @Composable () -> Unit) {
-    val palette = if (isSystemInDarkTheme()) Night else Print
+    val dark = when (FB.themeMode) {
+        com.bromide.app.ThemeMode.Light -> false
+        com.bromide.app.ThemeMode.Dark -> true
+        com.bromide.app.ThemeMode.System -> isSystemInDarkTheme()
+    }
+    val palette = if (dark) Night else Print
     FB.palette = palette
     // Clock and battery icons dark on prints, light at night, also when dark mode is switched
     // while Bromide is open (the activity handles uiMode changes itself, so it isn't recreated).

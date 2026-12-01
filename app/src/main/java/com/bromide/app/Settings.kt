@@ -62,9 +62,19 @@ enum class SourceMode(@StringRes val title: Int, @StringRes val subtitle: Int) {
     JpegOnly(R.string.source_jpeg, R.string.source_jpeg_desc),
 }
 
+enum class ThemeMode(@StringRes val label: Int) {
+    System(R.string.theme_system),
+    Light(R.string.theme_light),
+    Dark(R.string.theme_dark),
+}
+
 /** User settings, stored in SharedPreferences. */
 class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("bromide", Context.MODE_PRIVATE)
+
+    var themeMode: ThemeMode
+        get() = ThemeMode.entries.firstOrNull { it.name == prefs.getString("theme", null) } ?: ThemeMode.System
+        set(v) = prefs.edit().putString("theme", v.name).apply()
 
     var stockId: String
         get() = prefs.getString("stock", Stock.defaultStock().id) ?: Stock.defaultStock().id

@@ -517,4 +517,8 @@
     <string name="settings_app_folders">カメラアプリのフォルダ</string>
     <string name="settings_app_folders_desc">カメラアプリが写真を保存する場所です。Bromideはこれらのフォルダの中だけで新しい写真を探します。</string>
     <string name="settings_add_folder">フォルダを追加</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
 </resources>

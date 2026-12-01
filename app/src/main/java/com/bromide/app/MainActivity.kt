@@ -30,6 +30,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val settings = (application as BromideApp).settings
+        FB.themeMode = settings.themeMode
         setContent {
             BromideTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = FB.Background) {

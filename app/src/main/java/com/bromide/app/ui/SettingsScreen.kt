@@ -48,6 +48,7 @@ import com.bromide.app.Link
 import com.bromide.app.PhotoWatcher
 import com.bromide.app.Roll
 import com.bromide.app.ServiceState
+import com.bromide.app.ThemeMode
 
 @Composable
 fun SettingsScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
@@ -121,6 +122,15 @@ fun SettingsScreen(app: AppState, nav: (Route) -> Unit, onBack: () -> Unit) {
                 stringResource(R.string.settings_size_desc),
                 color = FB.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp)
             )
+        }
+
+        Group(stringResource(R.string.settings_theme)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ThemeMode.entries.forEach { m ->
+                    FilterChip(selected = FB.themeMode == m, onClick = { FB.themeMode = m; settings.themeMode = m },
+                               label = { Text(stringResource(m.label)) })
+                }
+            }
         }
 
         Group(stringResource(R.string.settings_ftp)) {
