@@ -269,6 +269,13 @@ private fun ConnectionCard(
     // Setting up or blocked: a full card with its one action. Ready or running: one compact status
     // line (tap it for your cameras), with notices under it only when something needs you.
     val compact = live.isNotEmpty() && !blockedByHotspot
+    if (cameras.isEmpty()) {
+        Button(shape = ButtonShape, colors = inkButton(), onClick = { nav(Route.Onboarding()) },
+               modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).height(52.dp)) {
+            Text(stringResource(R.string.home_setup_button))
+        }
+        return
+    }
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
         colors = CardDefaults.cardColors(containerColor = if (blockedByHotspot) FB.HalationDark else FB.Surface),
@@ -277,7 +284,7 @@ private fun ConnectionCard(
     ) {
         Column(if (compact) Modifier.clickable { nav(Route.Cameras) }.padding(horizontal = 16.dp, vertical = 12.dp) else Modifier.padding(20.dp)) {
             when {
-                live.isEmpty() && cameras.isNotEmpty() -> {
+                live.isEmpty() -> {
                     Text(stringResource(R.string.home_card_title), style = MaterialTheme.typography.titleLarge)
                     VSpace(6.dp)
                     Text(stringResource(R.string.home_card_text), color = FB.Muted)
@@ -288,15 +295,6 @@ private fun ConnectionCard(
                     TextButton(onClick = { nav(Route.Onboarding()) }) { Text(stringResource(R.string.home_add_wifi_camera)) }
                 }
 
-                live.isEmpty() -> {
-                    Text(stringResource(R.string.home_setup_title), style = MaterialTheme.typography.titleLarge)
-                    VSpace(6.dp)
-                    Text(stringResource(R.string.home_setup_text), color = FB.Muted)
-                    VSpace(16.dp)
-                    Button(shape = ButtonShape, colors = inkButton(), onClick = { nav(Route.Onboarding()) }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                        Text(stringResource(R.string.home_setup_button))
-                    }
-                }
 
                 blockedByHotspot -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {

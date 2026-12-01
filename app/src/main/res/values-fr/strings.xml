@@ -354,8 +354,6 @@
     <string name="home_card_title">Développer depuis votre carte</string>
     <string name="home_card_text">Branchez la carte de l’appareil sur ce téléphone avec un lecteur de cartes USB-C.</string>
     <string name="home_add_wifi_camera">Ajouter un appareil Wi-Fi</string>
-    <string name="home_setup_title">Configurez votre appareil</string>
-    <string name="home_setup_text">Dites à Bromide avec quoi vous photographiez. Quelques minutes, une seule fois.</string>
     <string name="home_setup_button">Configurer mon appareil</string>
     <string name="hotspot_off">Point d’accès désactivé</string>
     <string name="home_hotspot_text">Votre appareil se connecte via le point d’accès de votre téléphone. Activez-le et Bromide est prêt.</string>

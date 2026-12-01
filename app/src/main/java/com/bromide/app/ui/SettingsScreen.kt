@@ -237,7 +237,7 @@ private fun ToggleRow(title: String, subtitle: String, value: Boolean, onChange:
             Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = FB.Muted)
         }
         Switch(checked = value, onCheckedChange = onChange,
-               colors = SwitchDefaults.colors(checkedTrackColor = FB.Accent, checkedThumbColor = FB.OnAccent))
+               colors = SwitchDefaults.colors(checkedTrackColor = FB.Fill, checkedThumbColor = FB.OnFill))
     }
 }
 

@@ -160,8 +160,8 @@ fun FilmCard(
             }
             if (selected && onAdjust != null) {
                 IconButton(onClick = onAdjust, modifier = Modifier.align(Alignment.BottomEnd).size(44.dp)) {
-                    Box(Modifier.size(32.dp).clip(CircleShape).background(FB.Accent), contentAlignment = Alignment.Center) {
-                        Icon(FbIcons.Tune, contentDescription = stringResource(R.string.adjust_film, stock.name), tint = FB.OnAccent,
+                    Box(Modifier.size(32.dp).clip(CircleShape).background(FB.Fill), contentAlignment = Alignment.Center) {
+                        Icon(FbIcons.Tune, contentDescription = stringResource(R.string.adjust_film, stock.name), tint = FB.OnFill,
                              modifier = Modifier.size(18.dp))
                     }
                 }
@@ -185,8 +185,8 @@ fun FilmCard(
 @Composable
 fun EdgeTag(text: String, modifier: Modifier = Modifier) {
     Text(
-        text, style = MaterialTheme.typography.labelSmall, color = FB.OnAccent,
-        modifier = modifier.clip(RoundedCornerShape(4.dp)).background(FB.Accent).padding(horizontal = 5.dp, vertical = 1.dp)
+        text, style = MaterialTheme.typography.labelSmall, color = FB.OnFill,
+        modifier = modifier.clip(RoundedCornerShape(4.dp)).background(FB.Fill).padding(horizontal = 5.dp, vertical = 1.dp)
     )
 }
 

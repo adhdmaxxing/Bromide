@@ -331,8 +331,6 @@
     <string name="home_card_title">Develop from your card</string>
     <string name="home_card_text">Plug the camera\'s card into this phone with a USB-C card reader.</string>
     <string name="home_add_wifi_camera">Add a camera with Wi-Fi</string>
-    <string name="home_setup_title">Set up your camera</string>
-    <string name="home_setup_text">Tell Bromide what you shoot with. Takes a few minutes, once.</string>
     <string name="home_setup_button">Set up my camera</string>
     <string name="hotspot_off">Hotspot is off</string>
     <string name="home_hotspot_text">Your camera connects through your phone\'s hotspot. Turn it on and Bromide is ready to go.</string>

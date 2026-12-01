@@ -336,8 +336,6 @@
     <string name="home_card_title">カードから現像</string>
     <string name="home_card_text">USB-Cカードリーダーで、カメラのカードをこのスマホにつなぎます。</string>
     <string name="home_add_wifi_camera">Wi-Fi対応カメラを追加</string>
-    <string name="home_setup_title">カメラを設定しましょう</string>
-    <string name="home_setup_text">使っているカメラをBromideに教えてください。最初に一度だけ、数分で終わります。</string>
     <string name="home_setup_button">カメラを設定</string>
     <string name="hotspot_off">テザリングがオフです</string>
     <string name="home_hotspot_text">カメラはスマホのテザリング経由で接続します。オンにすれば、Bromideの準備は完了です。</string>

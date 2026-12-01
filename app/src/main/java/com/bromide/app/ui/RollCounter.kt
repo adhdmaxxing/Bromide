@@ -77,7 +77,7 @@ fun RollCounter(roll: Roll.State, modifier: Modifier = Modifier) {
                     shape = ButtonShape,
                     onClick = unlock,
                     modifier = Modifier.fillMaxWidth().height(52.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = FB.Accent, contentColor = FB.OnAccent)
+                    colors = ButtonDefaults.buttonColors(containerColor = FB.Fill, contentColor = FB.OnFill)
                 ) {
                     Text(roll.price?.let { stringResource(R.string.roll_unlock_price, it) } ?: stringResource(R.string.roll_unlock_full))
                 }

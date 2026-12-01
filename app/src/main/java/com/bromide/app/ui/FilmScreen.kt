@@ -75,7 +75,8 @@ fun FilmScreen(app: AppState, stockId: String, forPhone: Boolean, onBack: () -> 
     val photo = if (forPhone) app.phone.photos.getOrNull(app.phone.selected)?.uri else null
     val res = LocalResources.current
 
-    Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
+    // The preview stays on top; only the settings under it scroll.
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.padding(start = 4.dp, top = 8.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back)) }
             Text(stock.name, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
@@ -110,95 +111,97 @@ fun FilmScreen(app: AppState, stockId: String, forPhone: Boolean, onBack: () -> 
                     .padding(horizontal = 8.dp, vertical = 6.dp)
             )
         }
-        Text(
-            stringResource(R.string.film_zoom_hint),
-            style = MaterialTheme.typography.bodySmall, color = FB.Muted,
-            modifier = Modifier.padding(start = 20.dp, top = 6.dp)
-        )
-        if (photo == null) {
-            VSpace(8.dp)
-            PreviewSourceChips(app)
-        }
-
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 14.dp)) {
-            Text("${stock.iso} · ${stringResource(categoryRes(stock.category())).uppercase()}", style = MaterialTheme.typography.labelMedium, color = FB.Accent)
-            VSpace(6.dp)
-            Text(stringResource(stock.blurbRes()), style = MaterialTheme.typography.bodyLarge)
-            VSpace(4.dp)
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
             Text(
-                stringResource(if (stock.mono) R.string.film_about_bw else R.string.film_about_color),
-                style = MaterialTheme.typography.bodyMedium, color = FB.Muted
+                stringResource(R.string.film_zoom_hint),
+                style = MaterialTheme.typography.bodySmall, color = FB.Muted,
+                modifier = Modifier.padding(start = 20.dp, top = 6.dp)
             )
-        }
-
-        Column(Modifier.padding(horizontal = 20.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(40.dp)) {
-                Text(stringResource(R.string.settings), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                if (!look.isDefault) TextButton(onClick = { look = Look() }) { Text(stringResource(R.string.film_reset_all)) }
-            }
-            Text(
-                stringResource(if (forPhone) R.string.film_saved_phone else R.string.film_saved),
-                style = MaterialTheme.typography.bodyMedium, color = FB.Muted
-            )
-            val d = Look()
-
-            Group(stringResource(R.string.look_grain))
-            LookSlider(stringResource(R.string.look_amount), look.grain, d.grain, 0f..2f, times(res, look.grain)) {
-                look = look.copy(grain = it)
-            }
-            LookSlider(stringResource(R.string.look_size), look.grainSize, d.grainSize, 0.5f..2f, sizeLabel(res, look.grainSize)) {
-                look = look.copy(grainSize = it)
+            if (photo == null) {
+                VSpace(8.dp)
+                PreviewSourceChips(app)
             }
 
-            Group(stringResource(R.string.look_light))
-            LookSlider(stringResource(R.string.look_exposure), look.ev, d.ev, -2f..2f, res.getString(R.string.value_ev, look.ev), steps = 11) {
-                look = look.copy(ev = (it * 3).roundToInt() / 3f)
+            Column(Modifier.padding(horizontal = 20.dp, vertical = 14.dp)) {
+                Text("${stock.iso} · ${stringResource(categoryRes(stock.category())).uppercase()}", style = MaterialTheme.typography.labelMedium, color = FB.Accent)
+                VSpace(6.dp)
+                Text(stringResource(stock.blurbRes()), style = MaterialTheme.typography.bodyLarge)
+                VSpace(4.dp)
+                Text(
+                    stringResource(if (stock.mono) R.string.film_about_bw else R.string.film_about_color),
+                    style = MaterialTheme.typography.bodyMedium, color = FB.Muted
+                )
             }
-            LookSlider(stringResource(R.string.look_halation), look.halation, d.halation, 0f..3f, times(res, look.halation)) {
-                look = look.copy(halation = it)
-            }
-            Hint(stringResource(R.string.look_halation_hint))
 
-            Group(stringResource(R.string.look_color_group))
-            if (stock.mono) {
-                LookSlider(stringResource(R.string.look_filter), look.warmth, d.warmth, -1f..1f, signed(res, look.warmth, R.string.look_orange, R.string.look_blue)) {
-                    look = look.copy(warmth = snap(it))
+            Column(Modifier.padding(horizontal = 20.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(40.dp)) {
+                    Text(stringResource(R.string.settings), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    if (!look.isDefault) TextButton(onClick = { look = Look() }) { Text(stringResource(R.string.film_reset_all)) }
                 }
-                Hint(stringResource(R.string.look_filter_hint))
-            } else {
-                LookSlider(stringResource(R.string.look_color), look.color, d.color, 0f..2f, res.getString(R.string.value_times, look.color)) {
-                    look = look.copy(color = it)
+                Text(
+                    stringResource(if (forPhone) R.string.film_saved_phone else R.string.film_saved),
+                    style = MaterialTheme.typography.bodyMedium, color = FB.Muted
+                )
+                val d = Look()
+
+                Group(stringResource(R.string.look_grain))
+                LookSlider(stringResource(R.string.look_amount), look.grain, d.grain, 0f..2f, times(res, look.grain)) {
+                    look = look.copy(grain = it)
                 }
-                LookSlider(stringResource(R.string.look_warmth), look.warmth, d.warmth, -1f..1f, signed(res, look.warmth, R.string.look_warm, R.string.look_cool)) {
-                    look = look.copy(warmth = snap(it))
+                LookSlider(stringResource(R.string.look_size), look.grainSize, d.grainSize, 0.5f..2f, sizeLabel(res, look.grainSize)) {
+                    look = look.copy(grainSize = it)
                 }
-                LookSlider(stringResource(R.string.look_tint), look.tint, d.tint, -1f..1f, signed(res, look.tint, R.string.look_magenta, R.string.look_green)) {
-                    look = look.copy(tint = snap(it))
+
+                Group(stringResource(R.string.look_light))
+                LookSlider(stringResource(R.string.look_exposure), look.ev, d.ev, -2f..2f, res.getString(R.string.value_ev, look.ev), steps = 11) {
+                    look = look.copy(ev = (it * 3).roundToInt() / 3f)
                 }
+                LookSlider(stringResource(R.string.look_halation), look.halation, d.halation, 0f..3f, times(res, look.halation)) {
+                    look = look.copy(halation = it)
+                }
+                Hint(stringResource(R.string.look_halation_hint))
+
+                Group(stringResource(R.string.look_color_group))
+                if (stock.mono) {
+                    LookSlider(stringResource(R.string.look_filter), look.warmth, d.warmth, -1f..1f, signed(res, look.warmth, R.string.look_orange, R.string.look_blue)) {
+                        look = look.copy(warmth = snap(it))
+                    }
+                    Hint(stringResource(R.string.look_filter_hint))
+                } else {
+                    LookSlider(stringResource(R.string.look_color), look.color, d.color, 0f..2f, res.getString(R.string.value_times, look.color)) {
+                        look = look.copy(color = it)
+                    }
+                    LookSlider(stringResource(R.string.look_warmth), look.warmth, d.warmth, -1f..1f, signed(res, look.warmth, R.string.look_warm, R.string.look_cool)) {
+                        look = look.copy(warmth = snap(it))
+                    }
+                    LookSlider(stringResource(R.string.look_tint), look.tint, d.tint, -1f..1f, signed(res, look.tint, R.string.look_magenta, R.string.look_green)) {
+                        look = look.copy(tint = snap(it))
+                    }
+                }
+
+                Group(stringResource(R.string.look_lab))
+                LookSlider(stringResource(R.string.look_auto_print), look.lab, d.lab, 0f..1f,
+                           if (look.lab < 0.05f) res.getString(R.string.value_off) else res.getString(R.string.value_percent, look.lab * 100)) {
+                    look = look.copy(lab = it)
+                }
+                Hint(stringResource(R.string.look_lab_hint))
             }
 
-            Group(stringResource(R.string.look_lab))
-            LookSlider(stringResource(R.string.look_auto_print), look.lab, d.lab, 0f..1f,
-                       if (look.lab < 0.05f) res.getString(R.string.value_off) else res.getString(R.string.value_percent, look.lab * 100)) {
-                look = look.copy(lab = it)
+            VSpace(24.dp)
+            Button(
+                shape = ButtonShape,
+                colors = inkButton(),
+                onClick = { if (forPhone) app.phone.select(stock) else app.select(stock); onBack() },
+                enabled = !inUse,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(52.dp)
+            ) {
+                Text(stringResource(when {
+                    forPhone && inUse -> R.string.film_chosen_phone
+                    forPhone -> R.string.film_use_phone
+                    inUse -> R.string.film_loaded
+                    else -> R.string.film_use
+                }))
             }
-            Hint(stringResource(R.string.look_lab_hint))
-        }
-
-        VSpace(24.dp)
-        Button(
-            shape = ButtonShape,
-            colors = inkButton(),
-            onClick = { if (forPhone) app.phone.select(stock) else app.select(stock); onBack() },
-            enabled = !inUse,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(52.dp)
-        ) {
-            Text(stringResource(when {
-                forPhone && inUse -> R.string.film_chosen_phone
-                forPhone -> R.string.film_use_phone
-                inUse -> R.string.film_loaded
-                else -> R.string.film_use
-            }))
         }
     }
 }

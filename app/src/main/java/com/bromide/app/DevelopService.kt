@@ -225,7 +225,7 @@ class DevelopService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         return NotificationCompat.Builder(this, BromideApp.PHONE_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(0xFFF2402B.toInt()) // FB.Accent: the halation red
+            .setColor(0xFFDC4B4B.toInt()) // FB.Accent: the halation red
             .setContentIntent(open)
     }
 

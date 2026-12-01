@@ -40,7 +40,7 @@ import com.bromide.app.R
 /**
  * Bromide's two looks, following the phone's dark mode unless you pick one in Settings:
  * - **Night** (dark): night shadows on color negative (blue-black sinking into teal), warm paper
- *   whites, and the red of halation around a light.
+ *   whites, and the deep red of halation around a light.
  * - **Print** (light): developed prints on a pale table, white borders, black ink, and the same
  *   halation red, deepened, kept for what matters.
  */
@@ -52,10 +52,14 @@ class Palette(
     /** Chips, tracks, selected rows. */
     val surfaceHigh: Color,
     val line: Color,
-    /** Halation red: the one accent. */
+    /** Halation red: the one accent, for text, lines and small marks (readable on [background]). */
     val accent: Color,
     /** Text and icons on [accent]. */
     val onAccent: Color,
+    /** The red for filled shapes: buttons, badges, switch tracks. Darker than [accent] at night. */
+    val fill: Color,
+    /** Text and icons on [fill]. */
+    val onFill: Color,
     /** A wash of the accent behind notices. */
     val accentDark: Color,
     /** The deeper red at the edge of a halo: alerts. */
@@ -65,7 +69,7 @@ class Palette(
     val paper: Color,
     val muted: Color,
     val ok: Color,
-    /** The main button: halation at night, ink on prints. */
+    /** The main button: dark red at night, ink on prints. */
     val primary: Color,
     val onPrimary: Color,
 )
@@ -76,16 +80,18 @@ val Night = Palette(
     surface = Color(0xFF101D20),
     surfaceHigh = Color(0xFF172A2D),
     line = Color(0xFF223A3D),
-    accent = Color(0xFFF2402B),
-    onAccent = Color(0xFF140805),
-    accentDark = Color(0xFF3A1A12),
-    halation = Color(0xFFE5321B),
-    halationDark = Color(0xFF34120E),
+    accent = Color(0xFFDC4B4B),
+    onAccent = Color(0xFF140506),
+    fill = Color(0xFFA3201F),
+    onFill = Color(0xFFF5ECE6),
+    accentDark = Color(0xFF341416),
+    halation = Color(0xFFB3261E),
+    halationDark = Color(0xFF331013),
     paper = Color(0xFFEFE8DC),
     muted = Color(0xFF8C9D9B),
     ok = Color(0xFF6CCB9F),
-    primary = Color(0xFFF2402B),
-    onPrimary = Color(0xFF140805),
+    primary = Color(0xFFA3201F),
+    onPrimary = Color(0xFFF5ECE6),
 )
 
 val Print = Palette(
@@ -96,6 +102,8 @@ val Print = Palette(
     line = Color(0xFFDAD7D0),
     accent = Color(0xFFD9381E),
     onAccent = Color(0xFFFFFFFF),
+    fill = Color(0xFFD9381E),
+    onFill = Color(0xFFFFFFFF),
     accentDark = Color(0xFFFBE6DF),
     halation = Color(0xFFC72A1A),
     halationDark = Color(0xFFF9DCD6),
@@ -119,6 +127,8 @@ object FB {
     val Line get() = palette.line
     val Accent get() = palette.accent
     val OnAccent get() = palette.onAccent
+    val Fill get() = palette.fill
+    val OnFill get() = palette.onFill
     val AccentDark get() = palette.accentDark
     val Halation get() = palette.halation
     val HalationDark get() = palette.halationDark

@@ -309,7 +309,7 @@ class FilmService : Service() {
             this, 1, Intent(this, FilmService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
         return NotificationCompat.Builder(this, BromideApp.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(0xFFF2402B.toInt()) // FB.Accent: the halation red
+            .setColor(0xFFDC4B4B.toInt()) // FB.Accent: the halation red
             .setContentTitle(getString(R.string.app_name))
             .setContentText(text)
             .setOngoing(true)
